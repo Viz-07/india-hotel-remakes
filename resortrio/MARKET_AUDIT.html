@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resort Rio — Market Positioning & SEO Audit</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0F4C5C;
+    --ink-2: #1B6E7F;
+    --saffron: #E9A13B;
+    --paper: #F7F5F0;
+    --text: #1A1A1A;
+    --muted: #6B7280;
+    --line: #E5DFD5;
+    --radius: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 20px; }
+  header.audit-hero {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
+    color: #fff;
+    padding: 64px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header.audit-hero::before {
+    content: ""; position: absolute; inset: -10%;
+    background: radial-gradient(circle at 80% 20%, rgba(233,161,59,0.25), transparent 50%);
+    pointer-events: none;
+  }
+  .kicker { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--saffron); font-weight: 700; margin-bottom: 12px; display: block; }
+  h1 { font-family: "Playfair Display", Georgia, serif; font-size: 40px; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .sub { font-size: 16px; opacity: 0.9; max-width: 620px; }
+  .meta { margin-top: 20px; font-size: 13px; color: rgba(255,255,255,0.8); }
+  .meta span { display: inline-block; margin-right: 16px; border-right: 1px solid rgba(255,255,255,0.4); padding-right: 16px; }
+  .meta span:last-child { border: none; margin-right: 0; padding-right: 0; }
+
+  h2 { font-family: "Playfair Display", Georgia, serif; font-size: 26px; margin: 48px 0 20px; color: var(--ink); letter-spacing: -0.01em; }
+  h2 .num { display: inline-block; background: var(--saffron); color: #fff; border-radius: 6px; padding: 2px 10px; font-size: 14px; margin-right: 10px; font-weight: 700; }
+  p { margin-bottom: 16px; color: #333; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.6); }
+  .tag { display: inline-block; background: #EEF2F1; color: var(--ink-2); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-right: 6px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+  @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+  .card h3 { margin-bottom: 12px; font-size: 17px; color: var(--ink); }
+  .rec-list li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+  .rec-list li::before { content: "▹"; position: absolute; left: 0; color: var(--saffron); font-weight: 700; }
+  .footer-note { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="audit-hero">
+    <span class="kicker">Market Positioning & SEO Audit</span>
+    <h1>Resort Rio</h1>
+    <div class="sub">A riverside retreat in Arpora, North Goa — editorial repositioning, search visibility, and conversion audit for the 2026–27 season.</div>
+    <div class="meta">
+      <span>Property: Resort Rio</span>
+      <span>Location: Arpora, North Goa</span>
+      <span>Tier: Mid-to-upscale ($$–$$$)</span>
+      <span>Status: Editorial concept</span>
+    </div>
+  </header>
+
+  <section>
+    <h2><span class="num">01</span>Executive Summary</h2>
+    <p>Resort Rio is a riverside boutique resort in Arpora, North Goa — a quieter, more residential stretch of coastline compared to the crowded belts of Baga, Calangute and Candolim. The current live site functions as brochure-ware with basic accommodation and dining information, but lacks the editorial depth, booking friction reduction, and search-engine authority needed to compete with OTAs and larger Goa resorts.</p>
+    <p>This editorial concept rebuilds the digital experience as an Awwwards-caliber narrative: smooth-scroll motion (Lenis + GSAP), cinematic pinned arrivals, and a room-by-room storytelling structure — while fixing the SEO and conversion fundamentals that the brochure site misses.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span>Market Positioning</h2>
+    <table>
+      <thead><tr><th>Dimension</th><th>Assessment</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Primary segment</strong></td><td>Leisure couples, weekenders from Mumbai/Pune/Bangalore, small family groups</td></tr>
+        <tr><td><strong>Secondary segment</strong></td><td>Destination weddings, intimate celebrations, workation travelers</td></tr>
+        <tr><td><strong>Price tier</strong></td><td>Mid-to-upscale ($$–$$$)</td></tr>
+        <tr><td><strong>Differentiator</strong></td><td>Riverside setting in Arpora — away from the party-belt noise, walkable to Saturday Night Market, river-facing rooms</td></tr>
+        <tr><td><strong>Competitive set</strong></td><td>Acron Waterfront Resort, The Avenida, beach resorts in Candolim/Baga, Airbnb villas in Arpora</td></tr>
+        <tr><td><strong>Weakness vs. comp set</strong></td><td>Weak organic visibility; no content marketing; booking engine not surfaced prominently on homepage</td></tr>
+        <tr><td><strong>Opportunity</strong></td><td>Own "quiet North Goa" / "riverside Goa" editorial narrative; capture long-tail wedding and workation intent</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="num">03</span>SEO Audit</h2>
+    <table>
+      <thead><tr><th>Element</th><th>Status</th><th>Recommendation</th></tr></thead>
+      <tbody>
+        <tr><td>Title tags</td><td>Present but generic</td><td>Unique, keyword-rich titles per page</td></tr>
+        <tr><td>Meta descriptions</td><td>Thin / missing</td><td>Compelling 150–160 char descriptions with CTA</td></tr>
+        <tr><td>H1 hierarchy</td><td>Inconsistent</td><td>One H1 per page, keyword-first</td></tr>
+        <tr><td>Image alt text</td><td>Missing or generic</td><td>Descriptive alt text with location + room context</td></tr>
+        <tr><td>URL structure</td><td>Not keyword-optimized</td><td>/rooms/river-view-room instead of /accommodation/3</td></tr>
+        <tr><td>Schema.org</td><td>None detected</td><td>Add Hotel, Room, Offer, BreadcrumbList, FAQ schema</td></tr>
+        <tr><td>Content (blog/journal)</td><td>None</td><td>Long-tail traffic capture for Arpora/North Goa queries</td></tr>
+      </tbody>
+    </table>
+    <div class="card">
+      <h3>Content gaps</h3>
+      <ul class="rec-list">
+        <li>No blog or journal → no long-tail traffic capture ("things to do in Arpora", "North Goa weekend itinerary")</li>
+        <li>No wedding-specific landing page → misses high-intent destination wedding queries</li>
+        <li>No workation / long-stay page → misses remote-worker segment</li>
+        <li>Room pages lack detail: square footage, amenities, cancellation policy, best-rate guarantee</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span>Conversion & UX Recommendations</h2>
+    <ul class="rec-list">
+      <li><strong>Above-the-fold booking CTA</strong> — the homepage hero should lead with dates + check availability, not just imagery.</li>
+      <li><strong>Sticky floating booking bar</strong> — persistent check-in/check-out/guests with direct link to the booking engine.</li>
+      <li><strong>Room comparison table</strong> — guests abandon when they can't quickly compare room types.</li>
+      <li><strong>Trust signals</strong> — guest reviews, cancellation policy, best-rate guarantee, payment security badges.</li>
+      <li><strong>WhatsApp quick inquiry</strong> — high-conversion channel for Indian travelers; pre-filled message with dates.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span>Editorial Concept (this rebuild)</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Pinned arrival hero</h3>
+        <p>River-view photograph scales in on scroll, headline parts like a curtain opening; no arch morph.</p>
+      </div>
+      <div class="card">
+        <h3>Live header inking</h3>
+        <p>Header text adapts to section background (dark/light) as the user scrolls.</p>
+      </div>
+      <div class="card">
+        <h3>Masked chapter reveals</h3>
+        <p>Headings animate in as sections enter the viewport.</p>
+      </div>
+      <div class="card">
+        <h3>Floating reservation bar</h3>
+        <p>Always-visible check-in/check-out/guests with direct booking-engine handoff.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span>Recommended Next Steps</h2>
+    <ol class="rec-list">
+      <li>Deploy this concept to the live domain (or as a landing-page A/B test).</li>
+      <li>Install Google Search Console + GA4; submit sitemap.</li>
+      <li>Publish 6–8 journal articles targeting Arpora/North Goa long-tail queries.</li>
+      <li>Build a dedicated destination-weddings landing page with enquiry form.</li>
+      <li>Add Hotel + Room + Offer schema to all accommodation pages.</li>
+      <li>Connect the reservation bar to the live booking engine.</li>
+      <li>Compress all hero imagery to WebP; preload LCP candidate.</li>
+    </ol>
+  </section>
+
+  <div class="footer-note">
+    This is an independent editorial concept, not the official Resort Rio website. All photography and brand assets belong to Resort Rio. Prepared November 2026.
+  </div>
+</div>
+
+</body>
+</html>

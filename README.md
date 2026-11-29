@@ -2,7 +2,16 @@
 
 **Live concept:** https://kaldan-samudhra.onrender.com/
 
-The current website is **kaldan-site/**, not the older single-page prototype. This is an independent internal-presentation concept, not Kaldan's official website.
+The current website is **kaldan/**, not the older single-page prototype. This is an independent internal-presentation concept, not Kaldan's official website.
+
+## Repo structure
+
+- `kaldan/` — Kaldan Samudhra palace resort (74 pages, Node + Vite build)
+- `resortrio/` — Resort Rio editorial concept (TanStack Start)
+- `idealresort/` — Ideal Beach Resort editorial concept (TanStack Start)
+- `mango-villa/` — The Mango Villa editorial concept (static HTML + Lenis/GSAP)
+
+Each subfolder is also maintained as its own GitHub repo: `VibezCoder/kaldan`, `VibezCoder/resortrio`, `VibezCoder/idealresort`, `VibezCoder/mangovilla`.
 
 ## Open the current website
 
