@@ -8,10 +8,10 @@ The current website is **kaldan/**, not the older single-page prototype. This is
 
 - `kaldan/` — Kaldan Samudhra palace resort (74 pages, Node + Vite build)
 - `resortrio/` — Resort Rio editorial concept (TanStack Start)
-- `idealresort/` — Ideal Beach Resort editorial concept (TanStack Start)
-- `mango-villa/` — The Mango Villa editorial concept (static HTML + Lenis/GSAP)
+- `idealbeach/` — Ideal Beach Resort editorial concept (TanStack Start)
+- `mangovilla/` — The Mango Villa editorial concept (static HTML + Lenis/GSAP)
 
-Each subfolder is also maintained as its own GitHub repo: `VibezCoder/kaldan`, `VibezCoder/resortrio`, `VibezCoder/idealresort`, `VibezCoder/mangovilla`.
+Each subfolder is self-contained and deployable independently on Render (point the service at this repo with the matching `rootDir`).
 
 ## Open the current website
 
@@ -22,7 +22,7 @@ npm run build
 npm start
 ```
 
-Open http://127.0.0.1:8899/ through the server, not by double-clicking an HTML file. `npm run dev` runs the source version on port 5174. For a clean installation, run `npm ci` here and `npm --prefix kaldan-site ci` first.
+Open http://127.0.0.1:8899/ through the server, not by double-clicking an HTML file. `npm run dev` runs the source version on port 5174. For a clean installation, run `npm ci` here and `npm --prefix kaldan ci` first.
 
 ## What is included
 
@@ -35,9 +35,9 @@ The 37th journal entry links to its original source because a complete article c
 
 ## Delivery modes
 
-`npm run build` creates **kaldan-site/dist/**. This is the canonical static build. A static host can serve those files with real directory routes; do not add a catch-all SPA rewrite. On a static-only host, use the email draft/download and direct contact options; the online-delivery endpoint is not present.
+`npm run build` creates **kaldan/dist/**. This is the canonical static build. A static host can serve those files with real directory routes; do not add a catch-all SPA rewrite. On a static-only host, use the email draft/download and direct contact options; the online-delivery endpoint is not present.
 
-For the Node edition, serve the same build with `node kaldan-site/server.mjs`. Deploy the built `dist` folder beside `server.mjs`, use Node 22+, set `HOST=0.0.0.0` and the platform's `PORT`, and place the service behind HTTPS. `PUBLIC_ORIGIN` must equal the exact public HTTPS origin (no trailing slash) when TLS terminates at a reverse proxy. Do not expose the source folder as a static document root.
+For the Node edition, serve the same build with `node kaldan/server.mjs`. Deploy the built `dist` folder beside `server.mjs`, use Node 22+, set `HOST=0.0.0.0` and the platform's `PORT`, and place the service behind HTTPS. `PUBLIC_ORIGIN` must equal the exact public HTTPS origin (no trailing slash) when TLS terminates at a reverse proxy. Do not expose the source folder as a static document root.
 
 To enable real email, the hotel must authorize and configure these server environment variables through its hosting secret manager:
 

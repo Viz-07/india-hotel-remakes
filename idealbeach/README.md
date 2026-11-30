@@ -8,7 +8,7 @@ You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#in
 
 ```sh
 git clone <this-repository-url>
-cd idealresort
+cd idealbeach
 npm i
 npm run dev
 ```
