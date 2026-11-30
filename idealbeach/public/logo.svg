@@ -1,14 +1,15 @@
-<svg width="200" height="48" viewBox="0 0 200 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="220" height="44" viewBox="0 0 220 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ideal Beach Resort">
   <defs>
-    <linearGradient id="idealGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="idealWave" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#0B3C4D"/>
-      <stop offset="100%" stop-color="#145774"/>
+      <stop offset="100%" stop-color="#17708C"/>
     </linearGradient>
   </defs>
   <!-- Sun over wave mark -->
-  <circle cx="30" cy="30" r="6" fill="#F4A259"/>
-  <path d="M8 36 C 20 16 42 16 54 36 C 66 56 88 56 100 36 C 112 16 134 16 146 36 C 158 56 180 56 192 36" fill="none" stroke="url(#idealGrad)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="18" cy="13" r="5" fill="#E9A13B"/>
+  <path d="M2 27c5-7 11-7 16 0s11 7 16 0" stroke="url(#idealWave)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M2 34c5-7 11-7 16 0s11 7 16 0" stroke="url(#idealWave)" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.45"/>
   <!-- Wordmark -->
-  <text x="62" y="32" font-family="Playfair Display, serif" font-size="26" font-weight="700" letter-spacing="-0.02em" fill="url(#idealGrad)">Ideal</text>
-  <text x="62" y="44" font-family="Plus Jakarta Sans, sans-serif" font-size="10" letter-spacing="0.12em" fill="#4A6572">Editorial beach retreat · Mahabalipuram</text>
+  <text x="45" y="25" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" letter-spacing="-0.2" fill="#0B3C4D">Ideal</text>
+  <text x="46" y="37" font-family="Verdana, Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="2.4" fill="#4A6572">BEACH RESORT</text>
 </svg>

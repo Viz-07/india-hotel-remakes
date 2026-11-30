@@ -14,7 +14,7 @@ export const resortAssets = {
   wedding: "/images/wedding.jpg",
   events: "/images/wedding.jpg",
   conference: "/images/conference.jpg",
-  logo: "/images/logo-white.png",
+  logo: "/logo.svg",
 };
 
 export const bookingUrl =
