@@ -11,7 +11,14 @@ The current website is **kaldan/**, not the older single-page prototype. This is
 - `idealbeach/` — Ideal Beach Resort editorial concept (TanStack Start)
 - `mangovilla/` — The Mango Villa editorial concept (static HTML + Lenis/GSAP)
 
-Each subfolder is self-contained and deployable independently on Render (point the service at this repo with the matching `rootDir`).
+Each subfolder is fully self-contained and mirrored 1:1 as its own GitHub repo and Render service:
+
+- `kaldan/` → `VibezCoder/kaldan` → https://kaldan-samudhra.onrender.com/
+- `resortrio/` → `VibezCoder/resortrio` → https://resort-rio.onrender.com/
+- `idealbeach/` → `VibezCoder/idealresort` → https://ideal-resort.onrender.com/
+- `mangovilla/` → `VibezCoder/mangovilla` → https://mango-villa.onrender.com/
+
+Each repo contains only the code for that one website: nothing from the other hotels, no shared files outside the folder.
 
 ## Open the current website
 
