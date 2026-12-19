@@ -1,0 +1,193 @@
+{
+  "name": "Caravela Beach Resort",
+  "tagline": "Where 23 Acres of Green Meet the Arabian Sea",
+  "eyebrow": "Caravela Beach Resort · South Goa",
+  "description": "We invite you to experience a slice of our lush green, 23-acre estate. A tropical paradise with powdery white sands, sparkling blue water and the best beach in South Goa.",
+  "location": "VARCA BEACH, FATRADE, MARGAO, GOA 403721",
+  "contact": {
+    "phone": "+91 832 669 5000",
+    "phone2": "9152001789",
+    "email": "reservations@caravelabeachresortgoa.com",
+    "address": "Caravela Beach Resort, Varca Beach, Fatrade, Margao, Goa 403721, India",
+    "group": "ADVANI HOTELS & RESORTS (INDIA) LTD, 18 Jolly Maker Chambers II, Nariman Point, Mumbai 400021 India",
+    "booking": "https://www.caravelabeachresortgoa.com"
+  },
+  "bookingEngine": "https://www.caravelabeachresortgoa.com",
+  "pricing": "From ₹18,250 INR/Night",
+  "sections": {
+    "estate": {
+      "eyebrow": "01 / The Estate",
+      "title": "Welcome to the Caravela Beach Resort,<br><em>the finest 5-Star Resort in South Goa!!</em>",
+      "lede": "We invite you to experience a slice of our lush green, 23-acre estate. A tropical paradise with powdery white sands, sparkling blue water and the best beach in South Goa.",
+      "cta": "KNOW MORE ABOUT US >"
+    },
+    "stay": {
+      "eyebrow": "02 / Rooms & Suites",
+      "title": "WAKE UP TO GORGEOUS VIEWS<br><em>With the sea in view.</em>",
+      "lede": "Enjoy incredible ocean views and catch the sunrise from your bedroom. Dedicated to the art of relaxation, we cater to all your needs for the perfect stay.",
+      "cta": "See All Rooms"
+    },
+    "dining": {
+      "eyebrow": "03 / At the Table",
+      "title": "LAID-BACK VIBES, BEACH BARS<br><em>& AUTHENTIC GOAN DINING</em>",
+      "lede": "Let the enticing aromas wafting through the air guide you towards The Beach Hut — a traditional Goan shack. Known for its variety of fresh pizzas, burgers, and gourmet sandwiches, Castaways is the perfect place for a laid-back lunch. Indulge in one of our signature cocktails as you take a swim — this little piece of floating luxury, the Swim-up Bar in Goa.",
+      "cta": "VIEW ALL RESTAURANTS AND BARS"
+    },
+    "celebrate": {
+      "eyebrow": "04 / Celebrate",
+      "title": "BEACH WEDDINGS AT ONE OF THE BEST<br><em>SOUTH GOA RESORTS WITH A PRIVATE BEACH</em>",
+      "lede": "Let the waves sing over your union, and bear witness to your beautiful commitment as you embark on a lifelong journey of joy.",
+      "cta": "ENQUIRE >"
+    },
+    "season": {
+      "eyebrow": "05 / This December",
+      "title": "Festive Season at Caravela<br><em>By the Arabian Sea</em>",
+      "lede": "Christmas celebrations and New Year's Eve by the sea. Book now and save on your South Goa escape.",
+      "cta": "See Festive Offers",
+      "discount": "Special rates from ₹18,250 INR/Night"
+    }
+  },
+  "rooms": [
+    {
+      "id": "sea-view-deluxe",
+      "name": "Sea View Deluxe Room",
+      "size": "33.52 m²",
+      "guests": "2 guests",
+      "beds": "1 bed",
+      "eyebrow": "01 / Sea View",
+      "description": "Look out across the shimmering blue sea from the comfort of your spacious sea-facing room.",
+      "image": "stay-sea-deluxe"
+    },
+    {
+      "id": "sea-view-corner-suite",
+      "name": "Sea View Corner Suite",
+      "size": "47.78 m²",
+      "guests": "2 guests",
+      "beds": "1 bed",
+      "eyebrow": "02 / Corner Suite",
+      "description": "Recharge, relax and rewind in a suite that boasts space, curated decor and a private balcony.",
+      "image": "stay-corner-suite"
+    },
+    {
+      "id": "hill-side-room",
+      "name": "Hill Side Room",
+      "size": "47.9 m²",
+      "guests": "2 guests",
+      "beds": "1 bed",
+      "eyebrow": "03 / Hill Side",
+      "description": "The green side of Goa comes alive with picturesque garden spaces and towering trees.",
+      "image": "stay-hill-side"
+    },
+    {
+      "id": "sea-view-chalet",
+      "name": "Sea View Deluxe Chalet",
+      "size": "28.04 m²",
+      "guests": "2 guests",
+      "beds": "1 bed",
+      "eyebrow": "04 / Chalet",
+      "description": "Soak in the views of coconut palms and glistening waves from the cosiness of your bed or balcony sit-out.",
+      "image": "stay-chalet"
+    },
+    {
+      "id": "sea-view-premium-chalet",
+      "name": "Sea View Premium Chalet",
+      "size": "31.16 m²",
+      "guests": "2 guests",
+      "beds": "1 bed",
+      "eyebrow": "05 / Premium Chalet",
+      "description": "Enjoy the best beach side rooms where exclusivity meets location, featuring an incredible outdoor jacuzzi and luxurious amenities.",
+      "image": "stay-premium-chalet"
+    },
+    {
+      "id": "sea-view-chalet-simple",
+      "name": "Sea View Chalet",
+      "size": "24.25 m²",
+      "guests": "2 guests",
+      "beds": "1 bed",
+      "eyebrow": "06 / Chalet",
+      "description": "Our cottage-style sea-facing rooms combine the warmth of rustic decor and modern amenities.",
+      "image": "stay-chalet-simple"
+    },
+    {
+      "id": "family-room",
+      "name": "Family Room",
+      "size": "42.99 m²",
+      "guests": "4 guests",
+      "beds": "2 beds",
+      "eyebrow": "07 / Family",
+      "description": "Share the joy and make beautiful memories with beloved family members in our one-of-a-kind family suite.",
+      "image": "stay-family"
+    },
+    {
+      "id": "sea-view-premium-room",
+      "name": "Sea View Premium Room",
+      "size": "42.40 m²",
+      "guests": "2 guests",
+      "beds": "1 bed",
+      "eyebrow": "08 / Premium Room",
+      "description": "Find yourself just steps away from the waves crashing into the shore in our gorgeous premium rooms.",
+      "image": "stay-premium-room"
+    }
+  ],
+  "diningVenues": [
+    {
+      "id": "beach-hut",
+      "name": "The Beach Hut",
+      "description": "A traditional Goan shack where enticing aromas wafting through the air guide you towards authentic coastal flavors.",
+      "image": "dine-beach-hut"
+    },
+    {
+      "id": "castaways",
+      "name": "Castaways",
+      "description": "Known for its variety of fresh pizzas, burgers, and gourmet sandwiches — the perfect place for a laid-back lunch by the pool.",
+      "image": "dine-castaways"
+    },
+    {
+      "id": "swim-up-bar",
+      "name": "Swim-up Bar",
+      "description": "Indulge in one of our signature cocktails as you take a swim — this little piece of floating luxury in South Goa.",
+      "image": "dine-swim-up"
+    }
+  ],
+  "amenities": [
+    { "label": "Swimming Pool", "image": "amenity-pool" },
+    { "label": "Well-equipped Fitness Centre", "image": "amenity-gym" },
+    { "label": "9-hole Golf Course", "image": "amenity-golf" },
+    { "label": "Close Proximity to Major Beaches", "image": "amenity-beach" },
+    { "label": "Beachside Restaurant (Seasonal)", "image": "amenity-restaurant" },
+    { "label": "Private Jacuzzi in Presidential Villas", "image": "amenity-jacuzzi" }
+  ],
+  "testimonials": [
+    {
+      "text": "The most peaceful beach resort in South Goa. The 23-acre estate feels like a world apart.",
+      "author": "Guest review",
+      "stars": 5
+    },
+    {
+      "text": "The golf course at sunrise is magical. The staff made our anniversary unforgettable.",
+      "author": "Guest review",
+      "stars": 5
+    },
+    {
+      "text": "The Beach Hut serves the best Goan seafood we've had. The Swim-up Bar is pure luxury.",
+      "author": "Guest review",
+      "stars": 4
+    }
+  ],
+  "social": {
+    "instagram": "@caravelabeachresort",
+    "facebook": "Caravela Beach Resort Goa"
+  },
+  "seasonalEvents": [
+    {
+      "name": "Christmas Celebration",
+      "description": "Festive Christmas dinner and celebrations by the sea.",
+      "image": "event-christmas"
+    },
+    {
+      "name": "New Year's Eve",
+      "description": "Grand New Year's Eve countdown with dinner and fireworks.",
+      "image": "event-nye"
+    }
+  ]
+}
