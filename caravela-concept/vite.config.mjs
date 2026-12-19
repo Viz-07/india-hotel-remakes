@@ -8,5 +8,5 @@ const pages = JSON.parse(fs.readFileSync(path.join(root, '.page-inputs.json'), '
 export default defineConfig({
   root,
   server: { proxy: { '/api': 'http://127.0.0.1:8899' } },
-  build: { rollupOptions: { input: pages.map(page => path.join(root, page)) } },
+  build: { outDir: "public", rollupOptions: { input: pages.map(page => path.join(root, page)) } },
 });
