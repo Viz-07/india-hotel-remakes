@@ -2,6 +2,21 @@
 
 Independent design proposals. None of these is an official hotel website.
 
+## Agent and freelance pipeline
+
+For a new agent, start with [AGENT_PIPELINE.md](AGENT_PIPELINE.md), then use:
+
+- [Agent handoff checklist](docs/agent-pipeline/AGENT_HANDOFF.md)
+- [Reusable design/research prompt](docs/agent-pipeline/DESIGN_AND_RESEARCH_PROMPT.md)
+- [Freelance outreach pipeline](docs/agent-pipeline/FREELANCE_OUTREACH_PIPELINE.md)
+- [Email templates](docs/agent-pipeline/TEMPLATE_EMAIL.md)
+- [LinkedIn templates](docs/agent-pipeline/TEMPLATE_LINKEDIN.md)
+- [Outreach tracker](docs/agent-pipeline/OUTREACH_TRACKER.csv)
+
+The pipeline is evidence-led and human-reviewed. Agents may draft audits,
+design directions and outreach, but should not send messages or publish/deploy
+unless explicitly authorized.
+
 | Folder | Hotel | Built with | Own repo |
 |---|---|---|---|
 | `websites/caravela` | Caravela Beach Resort, Goa | Static | VibezCoder/caravela |
