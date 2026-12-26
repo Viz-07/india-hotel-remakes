@@ -1,26 +1,22 @@
-# Dependencies
+# Dependencies and build output
 node_modules/
+dist/
+.output/
 
 # Secrets
 .env
 .env.*
 
-# Build outputs (rebuildable with npm run build)
-dist/
-kaldan-site/dist/
-
-# Raw media library, verification screenshots, historical artifacts (kept locally only)
-capture/*
-!capture/premium-verification.json
-/media/
-/site-code/
-/prototype/
-
-# Large archive backups (kept locally only)
-/kaldan-concept-deploy.zip
-/kaldan-premium-*.zip
-kaldan-minimal-updates.zip
-/kaldan-minimal-updates.zip
+# Personal editor settings
+.claude/settings.local.json
 
 # Outreach names real people; this repo is public
 /docs/outreach/
+
+# Large local-only material (raw media, captures, old backups)
+/archive/early-work/capture/*
+!/archive/early-work/capture/premium-verification.json
+/archive/early-work/media/
+/archive/early-work/site-code/
+/archive/early-work/prototype/
+*.zip

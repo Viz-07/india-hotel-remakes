@@ -1,5 +1,5 @@
 # The LaLiT Golf & Spa Resort Goa: "Nine, between the hills and the sea"
-Folder `lalit-concept/`. Official: https://www.thelalit.com/the-lalit-goa/
+Folder `websites/lalit-goa/`. Official: https://www.thelalit.com/the-lalit-goa/
 
 ## Story
 The resort sits on Raj Baga Beach, Canacona, held between the Sahyadri range,

@@ -1,5 +1,5 @@
 # Bogmallo Beach Resort: "Landed. Now what?"
-Folder `bogmallo-concept/`. Official: https://www.bogmallobeachresort.com/
+Folder `websites/bogmallo/`. Official: https://www.bogmallobeachresort.com/
 
 ## Story
 Most Goa holidays begin with a long road. This one is barely ten minutes from

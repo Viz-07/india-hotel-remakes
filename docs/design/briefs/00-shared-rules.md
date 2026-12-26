@@ -59,8 +59,8 @@ static site, provenance), `PHOTO_SOURCES.md` (file to source URL),
 `package.json` with only a `start` script using `npx --yes serve public`.
 
 ## Check before finishing
-`tools/site-check/static.mjs PORT=dir` serves a folder;
-`tools/site-check/shot.mjs OUT URL W H scrollCsv settleMs` screenshots and
+`docs/design/site-check/static.mjs PORT=dir` serves a folder;
+`docs/design/site-check/shot.mjs OUT URL W H scrollCsv settleMs` screenshots and
 reports console errors, 4xx, broken images and overflow (env RM=1 for reduced
 motion, JS='expr' to run an expression first). Look at the images at 1440x900,
 390x844 and one short laptop size (1280x640). Fix, then look again. Use the

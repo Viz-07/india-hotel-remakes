@@ -1,5 +1,5 @@
 # Caravela Beach Resort: "No building taller than its trees"
-Folder `caravela-concept/`. Official: https://www.caravelabeachresortgoa.com/
+Folder `websites/caravela/`. Official: https://www.caravelabeachresortgoa.com/
 
 ## Story
 The founders kept every building lower than the 300 trees on the site. The page

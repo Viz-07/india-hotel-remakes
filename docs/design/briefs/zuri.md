@@ -1,5 +1,5 @@
 # The Zuri White Sands, Goa Resort & Casino: "White till six"
-Folder `zuri-concept/`. Official: https://www.thezurihotels.com/beach-resorts-in-goa
+Folder `websites/zuri-goa/`. Official: https://www.thezurihotels.com/beach-resorts-in-goa
 
 ## Story
 Same address, two hotels: white sand by day, a casino floor after dark. The page
