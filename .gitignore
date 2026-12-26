@@ -21,3 +21,6 @@ capture/*
 /kaldan-premium-*.zip
 kaldan-minimal-updates.zip
 /kaldan-minimal-updates.zip
+
+# Outreach names real people; this repo is public
+/docs/outreach/
