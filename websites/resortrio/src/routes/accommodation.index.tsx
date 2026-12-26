@@ -23,7 +23,7 @@ function Rooms() {
     doc.startViewTransition(async () => { go(); await new Promise((r) => setTimeout(r, 30)); });
   };
   return (
-    <Listing title="Thirteen doors" intro="Two wings and seven villas between them. Say who is coming and the list gets shorter." places={ROOMS}>
+    <Listing title="Thirteen doors" intro="Rooms, suites and villas across the resort. Say who is coming and the list gets shorter." places={ROOMS}>
       <section data-theme="light" className="rooms">
         <div className="who" role="group" aria-label="Who is coming?"><span>A room for</span>{PARTIES.map(([k, l]) => <button key={k} type="button" aria-pressed={who === k} onClick={() => pick(k)}>{l}</button>)}</div>
         <p className="sr-only" aria-live="polite">{shown.length} ways to stay</p>

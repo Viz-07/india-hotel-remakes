@@ -47,13 +47,13 @@ function Home() {
       </section>
 
       <section data-theme="light" className="table">
-        <Door to="/dining/aur-jalsa" img="jalsa" alt="Painted dining hall with cusped arches and low tables" name="Aur Jalsa" line="Lunch and dinner, every bowl refilled" ratio="3 / 2" amount={6} className="hall" />
-        <div className="t-say"><SplitText text="Take off your shoes. Bring an appetite." /><p data-reveal>Aur Jalsa is pure vegetarian: Gujarati and Rajasthani thalis at low tables, under a painted ceiling.</p><p data-reveal><Link to="/dining" className="line">All four restaurants</Link></p></div>
+        <Door to="/dining/aur-jalsa" img="jalsa" alt="Painted dining hall with cusped arches and low tables" name="Aur Jalsa" line="Lunch and dinner, vegetarian thalis" ratio="3 / 2" amount={6} className="hall" />
+        <div className="t-say"><SplitText text="Settle in. Bring an appetite." /><p data-reveal>Aur Jalsa is pure vegetarian: Gujarati and Rajasthani thalis at low tables, under a painted ceiling.</p><p data-reveal><Link to="/dining" className="line">All four restaurants</Link></p></div>
         <Door to="/dining/aur-jalsa" img="thali" alt="Large thali with many small bowls, seen from above" name="One thali" line="Yes, for one" ratio="1 / 1" amount={10} className="plate" />
       </section>
 
       <section data-theme="dark" className="wed">
-        <div className="wed-say"><SplitText text="A wedding with four different views" /><p>Each function gets its own setting, and the guests get a lift home that takes two minutes.</p><p><Link to={"/celebrations/weddings" as "/"} viewTransition className="pill">Weddings at Rio</Link></p></div>
+        <div className="wed-say"><SplitText text="A wedding with four different views" /><p>Each function gets its own setting, with spaces across the resort for every part of the celebration.</p><p><Link to={"/celebrations/weddings" as "/"} viewTransition className="pill">Weddings at Rio</Link></p></div>
         <div className="stack">
           {STACK.map(([img, alt, name], i) => (
             <Link key={img} to={"/celebrations/weddings" as "/"} viewTransition className="leaf" style={{ top: `calc(84px + ${i * 58}px)` }} onClick={(e) => carry(e.currentTarget)}>
