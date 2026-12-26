@@ -22,7 +22,8 @@ elevation, as an architect would draw a section.
 - Tables: Lanai & Cafe Cascada 7:30am-11pm. Beach Hut 12-11pm, mid-October to
   May, xacuti, vindaloo, catch of the day. Castaways, poolside, 12-8pm.
   Carnaval, Pan-Asian, 7:30-10:30pm. Sunset Bar 11am-11pm. Island Bar, swim-up,
-  11am-8pm. Atrium Bar in the lobby.
+  11am-8pm. Atrium Bar in the lobby, 11am-11pm.
+  Beach Hut, Castaways and Sunset Bar run mid-October to May only.
 - 9-hole golf course, pickleball by the sea, archery, tennis, e-bike tours,
   morning yoga, spa. Weddings: beach-front, beach lawns, banquet halls.
 - Varca Beach 190 m, Dabolim Airport 30 km, Margao 18.4 km.

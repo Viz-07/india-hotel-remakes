@@ -4,10 +4,10 @@ Independent design proposals. None of these is an official hotel website.
 
 | Folder | Hotel | Built with | Own repo |
 |---|---|---|---|
-| `websites/caravela` | Caravela Beach Resort, Goa | Static | to be created |
-| `websites/bogmallo` | Bogmallo Beach Resort, Goa | Static | to be created |
-| `websites/lalit-goa` | The LaLiT Golf & Spa Resort Goa | Static | to be created |
-| `websites/zuri-goa` | The Zuri White Sands, Goa | Static | to be created |
+| `websites/caravela` | Caravela Beach Resort, Goa | Static | VibezCoder/caravela |
+| `websites/bogmallo` | Bogmallo Beach Resort, Goa | Static | VibezCoder/bogmallo |
+| `websites/lalit-goa` | The LaLiT Golf & Spa Resort Goa | Static | VibezCoder/lalit-goa |
+| `websites/zuri-goa` | The Zuri White Sands, Goa | Static | VibezCoder/zuri-goa |
 | `websites/kaldan` | Kaldan Samudhra Palace | Node + Vite | VibezCoder/kaldan |
 | `websites/resortrio` | Resort Rio, Goa | TanStack Start | VibezCoder/resortrio |
 | `websites/idealbeach` | Ideal Beach Resort | TanStack Start | VibezCoder/idealresort |

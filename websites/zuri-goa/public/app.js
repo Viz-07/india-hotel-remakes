@@ -223,6 +223,8 @@
     if (p !== null) go(Math.round(p)); // settle on the nearest thing to read
   }
   dial.addEventListener('pointerup', drop); dial.addEventListener('pointercancel', drop);
+  // Past 2am the written day covers the dial: bring the stage back so keyboard focus can be seen.
+  dial.addEventListener('focus', function () { if (dial.matches(':focus-visible') && scrollY > dayTop + step * last + 1) go(last, true); });
   var aim = null, aimTimer;
   dial.addEventListener('keydown', function (e) {
     var from = aim == null ? Math.round(target()) : aim, n;

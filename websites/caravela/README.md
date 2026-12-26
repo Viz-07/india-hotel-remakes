@@ -21,7 +21,7 @@ Upload the contents of `public/`. There is no build step and every URL is relati
 The SVG inside `public/index.html` is written by `drawing/elevation.mjs`, between the `<!--svg:...-->` markers. Edit that file and run `node drawing/elevation.mjs`. Do not edit the SVG by hand.
 
 ## Provenance
-- Facts come from https://www.caravelabeachresortgoa.com/. Its About page says 196 rooms and villas, another page says 198; this page uses 196. The site gives no hours for the Atrium Bar, so none are shown.
+- Facts come from https://www.caravelabeachresortgoa.com/. Its About page says 196 rooms and villas, another page says 198; this page uses 196. Hours and the mid-October to May season for Beach Hut, Castaways and Sunset Bar are from its dining page, checked 26 December 2026.
 - Drawings are original and illustrative. They are based on the hotel's published photographs and are not a survey. The sailing ship is a play on the name.
 - Photographs belong to the hotel: see `PHOTO_SOURCES.md`.
 - Fonts: Young Serif and Instrument Sans, SIL Open Font License, self-hosted.

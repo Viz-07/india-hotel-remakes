@@ -13,6 +13,8 @@ const s=(method,params={})=>new Promise(r=>{p.set(++id,r);ws.send(JSON.stringify
 const ev=async x=>(await s('Runtime.evaluate',{expression:x,returnByValue:true,awaitPromise:true}))?.result?.value;
 await s('Page.enable');await s('Runtime.enable');await s('Network.enable');
 await s('Emulation.setDeviceMetricsOverride',{width:+w,height:+h,deviceScaleFactor:1,mobile:+w<700});
+// Phone widths identify as a phone: some hotel platforms serve a different page to desktop browsers.
+if(+w<700){await s('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36',platform:'Android'});await s('Emulation.setTouchEmulationEnabled',{enabled:true})}
 if(process.env.RM)await s('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 await s('Page.navigate',{url});for(let i=0;i<60;i++){await z(250);if(await ev('document.readyState')==='complete')break}await z(+settle);
 if(process.env.JS){console.log(JSON.stringify(await ev(process.env.JS)));await z(700)}

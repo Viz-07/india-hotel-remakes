@@ -50,7 +50,8 @@
 
   function goTo(id, smooth = true) {
     const p = document.getElementById(id); if (!p || !p.classList.contains('place')) return false;
-    const y = wide.matches ? Math.min(p.offsetLeft, dist) * PACE : p.getBoundingClientRect().top + scrollY - 54;
+    // the last place is wider than the screen: go to the end of the walk so the booking block is whole
+    const y = wide.matches ? (p === places.at(-1) ? dist : Math.min(p.offsetLeft, dist)) * PACE : p.getBoundingClientRect().top + scrollY - 54;
     scrollTo({ top: Math.round(y), behavior: smooth && !calm.matches ? 'smooth' : 'instant' }); return true;
   }
   addEventListener('click', e => {

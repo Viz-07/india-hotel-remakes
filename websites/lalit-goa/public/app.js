@@ -35,7 +35,7 @@
     const sm = small.matches, vh = innerHeight, y = scrollY, head = $('.top').offsetHeight;
     // region = the part of the map that is not covered by type
     regions = sm ? [[0, 32, W, Ht - 2], [6, 34, W - 6, Ht - 8]]
-      : [[W * .375, 18, W - 8, Ht - 40], [64 + 24, 70, W - $('.cards').offsetWidth - 24, Ht - 40]];
+      : [[W * .375, 18, W - 8, Ht - 40 - $('.notice').offsetHeight], [64 + 24, 70, W - $('.cards').offsetWidth - 24, Ht - 40]];
     shots[2][1] = sm ? 400 : 500; // tall desktop frame: less empty sky
     const under = head + (sm ? $('.map').offsetHeight : 0), inFocus = sm ? under + (vh - under) * .45 : vh * .5, outFocus = sm ? under + (vh - under) * .55 : vh * .6;
     const box = e => { const r = e.getBoundingClientRect(); return [r.top + y, r.bottom + y]; };
@@ -60,7 +60,7 @@
   }
   const fit = (v, r) => Math.min((r[2] - r[0]) / v[2], (r[3] - r[1]) / v[3]);
 
-  let p = 0, inner = 0, goalP = 0, goalIn = 0, dirty = true, last = 0, active = -1, shown = 1, S = 1, K = 1;
+  let peek = -1, p = 0, inner = 0, goalP = 0, goalIn = 0, dirty = true, last = 0, active = -1, shown = 1, S = 1, K = 1;
   function draw() {
     const i = Math.min(Math.floor(p), 9), f = p - i, e = ease(f), j = i + 1;
     const mixV = clamp(overrideMix);
@@ -98,6 +98,9 @@
     [goalP, goalIn] = read(scrollY);
     const fade = small.matches ? 1 : 1 - clamp((scrollY / innerHeight - .14) / .22);
     if (fade !== shown) { shown = fade; hero.style.opacity = fade; hero.style.visibility = fade ? '' : 'hidden'; $('.cap').style.opacity = fade > 0 && fade < 1 ? 0 : 1; }
+    // at the very top the notice pushes the map down: keep hole 9 above the fold
+    const under = small.matches ? 0 : Math.max(0, $('.notice').offsetHeight - scrollY);
+    if (under !== peek) $('.holes').style.bottom = (peek = under) ? under + 'px' : '';
     const want = override === 'villa' ? 1 : 0;
     if (still.matches) { const n = Math.round(goalP); if (n !== p || overrideMix !== want || dirty) { p = n; inner = 0; overrideMix = want; dirty = false; draw(); } }
     else {
@@ -126,6 +129,11 @@
   const squares = $$('.plan i'), picks = $$('.pick button');
   const pick = k => { squares.forEach((q, n) => q.classList.toggle('on', n === k)); picks.forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k)); $('.told').textContent = told[k]; override = k === 0 ? 'villa' : null; dirty = true; };
   picks.forEach(b => b.addEventListener('click', () => pick(+b.dataset.k))); pick(3);
+
+  // on narrow screens the pinned map covers the top half: keep keyboard focus below it
+  $('.cards').addEventListener('focusin', e => {
+    if (small.matches && e.target.matches(':focus-visible')) scrollBy(0, e.target.getBoundingClientRect().top - innerHeight * .72);
+  });
 
   measure(); addEventListener('resize', measure); addEventListener('load', measure); document.fonts?.ready.then(measure);
   new ResizeObserver(measure).observe($('.cards'));
