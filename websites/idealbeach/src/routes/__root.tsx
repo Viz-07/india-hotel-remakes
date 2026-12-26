@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportError } from "../lib/error-reporting";
-import { useSmoothScroll } from "../lib/motion";
+import { rememberScroll, useSmoothScroll } from "../lib/motion";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 
@@ -129,7 +129,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body className="grain" {...importedDocument?.body}>
-        <p className="concept-strip">Independent design proposal. Not the official website.</p>
         {children}
         <Scripts />
       </body>
@@ -140,6 +139,8 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useSmoothScroll();
+  const router = useRouter();
+  useEffect(() => rememberScroll(router), [router]);
 
   return (
     <QueryClientProvider client={queryClient}>

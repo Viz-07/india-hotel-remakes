@@ -13,6 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutUsRouteImport } from './routes/about-us'
 import { Route as EventsOffersRouteImport } from './routes/events-offers'
 import { Route as MahabalipuramRouteImport } from './routes/mahabalipuram'
+import { Route as EventsEventRouteImport } from './routes/events.$event'
+import { Route as ResortPlaceRouteImport } from './routes/resort.$place'
+import { Route as StayIndexRouteImport } from './routes/stay.index'
+import { Route as StayRoomRouteImport } from './routes/stay.$room'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +38,46 @@ const MahabalipuramRoute = MahabalipuramRouteImport.update({
   path: '/mahabalipuram',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventsEventRoute = EventsEventRouteImport.update({
+  id: '/events/$event',
+  path: '/events/$event',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResortPlaceRoute = ResortPlaceRouteImport.update({
+  id: '/resort/$place',
+  path: '/resort/$place',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StayIndexRoute = StayIndexRouteImport.update({
+  id: '/stay/',
+  path: '/stay/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StayRoomRoute = StayRoomRouteImport.update({
+  id: '/stay/$room',
+  path: '/stay/$room',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/events-offers': typeof EventsOffersRoute
   '/mahabalipuram': typeof MahabalipuramRoute
+  '/events/$event': typeof EventsEventRoute
+  '/resort/$place': typeof ResortPlaceRoute
+  '/stay/$room': typeof StayRoomRoute
+  '/stay/': typeof StayIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about-us': typeof AboutUsRoute
   '/events-offers': typeof EventsOffersRoute
   '/mahabalipuram': typeof MahabalipuramRoute
+  '/events/$event': typeof EventsEventRoute
+  '/resort/$place': typeof ResortPlaceRoute
+  '/stay/$room': typeof StayRoomRoute
+  '/stay': typeof StayIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +85,42 @@ export interface FileRoutesById {
   '/about-us': typeof AboutUsRoute
   '/events-offers': typeof EventsOffersRoute
   '/mahabalipuram': typeof MahabalipuramRoute
+  '/events/$event': typeof EventsEventRoute
+  '/resort/$place': typeof ResortPlaceRoute
+  '/stay/$room': typeof StayRoomRoute
+  '/stay/': typeof StayIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about-us' | '/events-offers' | '/mahabalipuram'
+  fullPaths:
+    | '/'
+    | '/about-us'
+    | '/events-offers'
+    | '/mahabalipuram'
+    | '/events/$event'
+    | '/resort/$place'
+    | '/stay/$room'
+    | '/stay/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about-us' | '/events-offers' | '/mahabalipuram'
-  id: '__root__' | '/' | '/about-us' | '/events-offers' | '/mahabalipuram'
+  to:
+    | '/'
+    | '/about-us'
+    | '/events-offers'
+    | '/mahabalipuram'
+    | '/events/$event'
+    | '/resort/$place'
+    | '/stay/$room'
+    | '/stay'
+  id:
+    | '__root__'
+    | '/'
+    | '/about-us'
+    | '/events-offers'
+    | '/mahabalipuram'
+    | '/events/$event'
+    | '/resort/$place'
+    | '/stay/$room'
+    | '/stay/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +128,10 @@ export interface RootRouteChildren {
   AboutUsRoute: typeof AboutUsRoute
   EventsOffersRoute: typeof EventsOffersRoute
   MahabalipuramRoute: typeof MahabalipuramRoute
+  EventsEventRoute: typeof EventsEventRoute
+  ResortPlaceRoute: typeof ResortPlaceRoute
+  StayRoomRoute: typeof StayRoomRoute
+  StayIndexRoute: typeof StayIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +164,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MahabalipuramRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events/$event': {
+      id: '/events/$event'
+      path: '/events/$event'
+      fullPath: '/events/$event'
+      preLoaderRoute: typeof EventsEventRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resort/$place': {
+      id: '/resort/$place'
+      path: '/resort/$place'
+      fullPath: '/resort/$place'
+      preLoaderRoute: typeof ResortPlaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stay/': {
+      id: '/stay/'
+      path: '/stay'
+      fullPath: '/stay/'
+      preLoaderRoute: typeof StayIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stay/$room': {
+      id: '/stay/$room'
+      path: '/stay/$room'
+      fullPath: '/stay/$room'
+      preLoaderRoute: typeof StayRoomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +200,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutUsRoute: AboutUsRoute,
   EventsOffersRoute: EventsOffersRoute,
   MahabalipuramRoute: MahabalipuramRoute,
+  EventsEventRoute: EventsEventRoute,
+  ResortPlaceRoute: ResortPlaceRoute,
+  StayRoomRoute: StayRoomRoute,
+  StayIndexRoute: StayIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -14,8 +14,10 @@ export const CONTACT = {
 };
 
 export const NAV = [
-  { to: "/", label: "Home" },
+  { to: "/stay", label: "Rooms" },
+  { to: "/resort/dining", label: "Dining" },
+  { to: "/resort/beach-and-pool", label: "Beach" },
+  { to: "/events-offers", label: "Events" },
   { to: "/mahabalipuram", label: "Mahabalipuram" },
-  { to: "/events-offers", label: "Events & Offers" },
   { to: "/about-us", label: "About" },
-] as const;
+];

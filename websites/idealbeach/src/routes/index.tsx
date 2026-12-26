@@ -2,14 +2,9 @@ import { useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { gsap, prefersReducedMotion, usePageMotion, scrollToTarget } from "@/lib/motion";
 import { SplitText } from "@/components/site/SplitText";
-import { Frame } from "@/components/site/Frame";
 import { BOOKING_URL } from "@/lib/site";
-import shore from "@/assets/shore.jpg";
-import heritage from "@/assets/heritage.jpg";
-import dining from "@/assets/dining.jpg";
-import pallava from "@/assets/pallava-suite.jpg";
-import garden from "@/assets/garden-view-room.jpg";
-import seaVilla from "@/assets/sea-view-villa.jpg";
+import { Door } from "@/components/site/Door";
+import { ROOMS } from "@/lib/places";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,131 +20,122 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const ROOMS = [
-  { n: "01", name: "Pallava Suite", note: "One of a kind, lined in Burmese teak. 500 sq ft, with a sea view.", img: pallava },
-  { n: "02", name: "Garden View Room", note: "370 sq ft along the gardens, with a sit-out portico or balcony.", img: garden },
-  { n: "03", name: "Sea View Villa", note: "650 sq ft on the Bay View lawn, with a living room and jacuzzi.", img: seaVilla },
-];
-
-const OFFERS = [
-  { tag: "Weddings", title: "Vows on the sand", body: "A Bay View lawn of 32,000 sq ft, open to the sea, and an indoor pavilion for a thousand." },
-  { tag: "Retreats", title: "Offsites by the sea", body: "Rooms for sixteen to a thousand, and an open deck facing the Bay of Bengal." },
-  { tag: "Days out", title: "Life-size chess, palm shade", body: "Tennis, cricket, beach volleyball, and a chessboard you walk across." },
-];
-
 function Home() {
   const page = useRef<HTMLDivElement>(null);
   usePageMotion(page);
   return (
     <div ref={page}>
-      <Hero />
+      <div data-theme="dark"><Hero /></div>
 
       <section data-theme="light" className="bg-background px-6 py-32 md:px-10 md:py-48">
         <div className="mx-auto grid max-w-[1600px] gap-16 md:grid-cols-12">
-          <p data-reveal className="text-xs uppercase tracking-[0.3em] text-muted-foreground md:col-span-3">(01) — The resort</p>
+          <p data-reveal className="text-xs uppercase tracking-[0.3em] text-muted-foreground md:col-span-3">Beside the Bay</p>
           <div className="md:col-span-9">
             <SplitText text="Twelve acres of palms, one long stretch of sand, and the oldest temples on the coast for neighbours." className="font-display text-4xl leading-[1.05] md:text-7xl" />
             <div className="mt-14 grid gap-10 md:grid-cols-2">
               <p data-reveal className="text-lg leading-relaxed text-muted-foreground">Ideal Beach Resort sits on the East Coast Road just north of Mahabalipuram — far enough to hear only the waves, close enough to walk the UNESCO monuments at dawn.</p>
-              <p data-reveal="0.1" className="text-lg leading-relaxed text-muted-foreground">Rooms open onto gardens and sea. Days drift between the pool, the beach and long lunches of the morning's catch.</p>
+              <p data-reveal="0.1" className="text-lg leading-relaxed text-muted-foreground">Rooms open onto gardens and sea. Days drift between the pool, the beach and long lunches in the shade.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <div data-theme="light" className="overflow-hidden border-y border-border bg-background py-8">
-        <div className="marquee flex w-max gap-16 whitespace-nowrap font-display text-6xl italic text-muted-foreground md:text-8xl">
-          {Array.from({ length: 2 }).map((_, k) => (
-            <span key={k} className="flex gap-16">
-              <span>Sea</span><span>·</span><span>Stone</span><span>·</span><span>Palm</span><span>·</span><span>Spice</span><span>·</span><span>Tide</span><span>·</span>
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <section id="stay" data-theme="light" className="bg-background px-6 py-32 md:px-10">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="mb-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SplitText text="Places to stay" className="font-display text-6xl md:text-8xl" />
-            <p data-reveal className="max-w-sm text-muted-foreground">Three of the five ways to stay beside the Bay of Bengal.</p>
-          </div>
-          <div data-stagger className="grid gap-10 md:grid-cols-3">
-            {ROOMS.map((r, i) => (
-              <a key={r.n} href={BOOKING_URL} target="_blank" rel="noreferrer" className={`group block ${i === 1 ? "md:mt-24" : i === 2 ? "md:mt-48" : ""}`}>
-                <div className="lift bg-card">
-                  <Frame src={r.img} alt={r.name} className="aspect-[4/5]" amount={8} width={1200} height={1504} />
-                  <div className="flex items-start justify-between gap-6 p-6">
-                    <div>
-                      <h3 className="font-display text-3xl">{r.name}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r.note}</p>
-                    </div>
-                    <span className="font-display text-xl italic text-accent">{r.n}</span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <div data-theme="light"><Rooms /></div>
 
       <section data-theme="dark" className="bg-ink px-6 py-32 text-ink-foreground md:px-10 md:py-44">
         <div className="mx-auto grid max-w-[1600px] items-center gap-16 md:grid-cols-12">
-          <Frame src={heritage} alt="The Shore Temple at sunset" className="aspect-[4/5] md:col-span-5" amount={14} width={1280} height={1600} />
-          <div className="md:col-span-6 md:col-start-7">
-            <p data-reveal className="mb-8 text-xs uppercase tracking-[0.3em] text-ink-muted">(02) — Heritage</p>
-            <SplitText text="Thirteen centuries of carved granite, two and a half kilometres down the road." className="font-display text-5xl leading-[1.02] md:text-7xl" />
-            <p data-reveal className="mt-10 max-w-lg text-lg leading-relaxed text-ink-muted">The Pallava kings carved temples from living rock here. Watch the Shore Temple turn gold at dusk, then walk back along the beach to dinner.</p>
-            <Link to="/mahabalipuram" data-reveal className="group mt-12 inline-flex items-center gap-4 text-sm uppercase tracking-[0.25em]">
-              <span className="h-px w-12 bg-current transition-all duration-700 group-hover:w-20" /> Discover Mahabalipuram
-            </Link>
+          <Door to="/mahabalipuram" img="temple" alt="Women in red saris on the grass before the Shore Temple" name="The Shore Temple" line="Two and a half kilometres away" ratio="4 / 5" amount={12} className="md:col-span-6" />
+          <div className="md:col-span-5 md:col-start-8">
+            <SplitText text="Thirteen centuries of carved granite, just down the road." className="font-display text-5xl leading-[1.02] md:text-7xl" />
+            <p data-reveal className="mt-10 max-w-lg text-lg leading-relaxed text-ink-muted">The Pallava kings cut temples out of living rock here. Go early, before the heat and the buses, and be back for breakfast.</p>
           </div>
         </div>
       </section>
 
       <section data-theme="light" className="bg-secondary px-6 py-32 md:px-10 md:py-44">
-        <div className="mx-auto grid max-w-[1600px] gap-16 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p data-reveal className="mb-8 text-xs uppercase tracking-[0.3em] text-muted-foreground">(03) — Dining</p>
-            <SplitText text="The catch, the coast, the candlelight." className="font-display text-5xl leading-[1.02] md:text-7xl" />
-            <p data-reveal className="mt-10 max-w-md text-lg leading-relaxed text-muted-foreground">A long multi-cuisine menu that leans towards Sri Lanka and India, the two homes of the family that built the place.</p>
-          </div>
-          <div className="relative md:col-span-7">
-            <Frame src={dining} alt="Candle-lit seafood dinner on the beach" className="aspect-[4/3]" amount={10} width={1600} height={1200} />
-            <Frame src="/site-assets/ideal-resort-slide-3.jpg" alt="The bar at Ideal Beach Resort" className="absolute -bottom-16 -left-10 hidden aspect-square w-56 border-8 border-secondary md:block" amount={16} />
-          </div>
+        <div className="mx-auto grid max-w-[1600px] items-end gap-x-8 gap-y-20 md:grid-cols-12">
+          <SplitText text="Dinner is outside. The bar is the colour of toffee." className="font-display text-5xl leading-[1.02] md:col-span-9 md:text-8xl" />
+          <Door to="/resort/dining" img="dinner" alt="Table laid with crab and rice at night" name="Dinner by the beach" line="Sri Lankan and Indian" amount={8} className="md:col-span-7" />
+          <Door to="/resort/bar" img="bar" alt="Amber-lit bar with bottles and a bronze statue" name="The bar" ratio="4 / 5" amount={12} className="md:col-span-4 md:col-start-9" />
         </div>
       </section>
+
+      <div data-theme="dark"><Lawn /></div>
 
       <section data-theme="light" className="bg-background px-6 py-32 md:px-10 md:py-44">
-        <div className="mx-auto max-w-[1600px]">
-          <div className="mb-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SplitText text="Gather & play" className="font-display text-6xl md:text-8xl" />
-            <Link to="/events-offers" data-reveal className="text-sm uppercase tracking-[0.25em] underline-offset-8 hover:underline">See everything →</Link>
-          </div>
-          <div data-stagger className="grid gap-px bg-border md:grid-cols-3">
-            {OFFERS.map((o) => (
-              <Link key={o.title} to="/events-offers" className="group block bg-background">
-                <div className="lift flex h-full flex-col justify-between bg-background p-10 transition-colors duration-700 group-hover:bg-ink group-hover:text-ink-foreground">
-                  <span className="text-xs uppercase tracking-[0.3em] text-accent">{o.tag}</span>
-                  <div className="mt-24">
-                    <h3 className="font-display text-4xl">{o.title}</h3>
-                    <p className="mt-4 leading-relaxed opacity-70">{o.body}</p>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section data-theme="light" className="bg-background px-6 py-32 md:px-10">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-2 gap-4 md:grid-cols-4">
-          {["ideal-resort-slide-1.jpg", "ideal-resort-slide-2.jpg", "ideal-resort-slide-3.jpg", "ideal-resort-slide-4.jpg"].map((f, i) => (
-            <Frame key={f} src={`/site-assets/${f}`} alt="Life at Ideal Beach Resort" className={`aspect-[3/4] ${i % 2 ? "md:mt-20" : ""}`} amount={i % 2 ? 16 : 8} />
-          ))}
+        <div className="mx-auto grid max-w-[1600px] items-start gap-x-8 gap-y-16 md:grid-cols-12">
+          <SplitText text="Twelve acres of nothing urgent" className="font-display text-6xl leading-[.95] md:col-span-12 md:mb-10 md:text-8xl" />
+          <Door to="/resort/beach-and-pool" img="chess" alt="Child moving a life-size chess piece under palms" name="Beach, pool and chess" amount={9} className="md:col-span-8" />
+          <Door to="/events/evenings" img="dance" alt="Classical dancer in orange silk on stage" name="Evenings on the deck" ratio="4 / 5" amount={6} className="md:col-span-4 md:mt-40" />
+          <Door to="/resort/crafts" img="crafts" alt="Shop lined with bronzes and carvings" name="Things to take home" amount={9} className="md:col-span-5" />
+          <Door to="/about-us" img="drums" alt="Drummers in red turbans at a decorated entrance" name="The family behind it" line="Since 1978" amount={9} className="md:col-span-6 md:col-start-7 md:mt-24" />
         </div>
       </section>
     </div>
+  );
+}
+
+/** Five rooms in a row. On a wide screen the page's own scroll moves them; on a phone you swipe. */
+function Rooms() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    const mm = gsap.matchMedia(el);
+    mm.add("(min-width: 901px)", () => {
+      const track = el.querySelector<HTMLElement>(".rail-track")!;
+      const far = () => track.scrollWidth - window.innerWidth;
+      const slide = gsap.to(track, { x: () => -far(), ease: "none", scrollTrigger: { trigger: el, start: "top top", end: () => `+=${far()}`, scrub: 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true } });
+      const reach = (e: FocusEvent) => {
+        const door = (e.target as HTMLElement).closest<HTMLElement>(".door");
+        const st = slide.scrollTrigger;
+        if (door && st && (e.target as HTMLElement).matches(":focus-visible")) { el.scrollLeft = 0; window.scrollTo(0, st.start + Math.min(far(), Math.max(0, door.offsetLeft - 80))); }
+      };
+      el.addEventListener("focusin", reach);
+      return () => el.removeEventListener("focusin", reach);
+    });
+    return () => mm.revert();
+  }, []);
+  return (
+    <section ref={ref} id="stay" className="rail">
+      <div className="rail-track">
+        <div className="rail-head">
+          <h2 className="font-display">Five ways to wake up here</h2>
+          <p>From a garden room to a villa with the sea at the end of its lawn.</p>
+          <Link to="/stay" className="pill">Compare all five</Link>
+        </div>
+        {ROOMS.map((r, i) => <Door key={r.slug} to={r.to} img={r.img} alt={r.alt} name={r.name} line={`${r.size} sq ft`} ratio={i % 2 ? "1 / 1" : "3 / 2"} amount={0.01} width={r.wide} height={r.high} />)}
+      </div>
+    </section>
+  );
+}
+
+/** The hotel photographed the same lawn at noon and at midnight, so scrolling moves the hour. */
+function Lawn() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const pic = el.querySelector<HTMLElement>(".lawn-pic")!;
+    if (prefersReducedMotion()) { pic.style.setProperty("--n", ".5"); return; }
+    const ctx = gsap.context(() => {
+      gsap.fromTo(pic, { "--n": 0 }, { "--n": 1, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "+=110%", scrub: 0.6, pin: true, anticipatePin: 1 } });
+    }, el);
+    return () => ctx.revert();
+  }, []);
+  return (
+    <section ref={ref} className="lawn">
+      <Link to={"/events/weddings" as "/"} viewTransition className="lawn-pic" data-pic aria-label="Weddings by the Bay" onClick={(e) => { document.querySelectorAll<HTMLElement>("[data-carry]").forEach((x) => (x.style.viewTransitionName = "none")); e.currentTarget.style.viewTransitionName = "door"; }}>
+        <img src="/photos/lawn.webp" alt="Hundreds of white chairs on a lawn beside the sea" loading="lazy" width={900} height={600} />
+        <img src="/photos/night.webp" alt="The same lawn at night, lit for a party" loading="lazy" width={900} height={600} />
+      </Link>
+      <div>
+        <h2 className="font-display">Same lawn. Different hour.</h2>
+        <p>Vows with the sea behind them, then dinner and dancing where the chairs were. The Bay View lawn holds up to three thousand.</p>
+        <Link to={"/events/weddings" as "/"} viewTransition className="pill">Weddings by the Bay</Link>
+        <p className="mt-6"><Link to={"/events/meetings" as "/"} className="underline underline-offset-4">Meetings for 16 to 1,000</Link></p>
+      </div>
+    </section>
   );
 }
 
@@ -158,11 +144,7 @@ function Hero() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const cut = el.querySelector<HTMLElement>(".cutout");
-    if (prefersReducedMotion()) {
-      cut?.style.setProperty("--m", "4000");
-      return;
-    }
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       // Arrival: the palm cutout blooms open, copy rises.
       const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
@@ -187,9 +169,9 @@ function Hero() {
 
   const words = "Where the palms meet the Bay".split(" ");
   return (
-    <section ref={ref} data-theme="dark" className="relative h-[100svh] overflow-hidden bg-ink text-ink-foreground">
+    <section ref={ref} className="relative h-[100svh] overflow-hidden bg-ink text-ink-foreground">
       <div className="cutout absolute inset-0">
-        <img src={shore} alt="Palms and fishing boats on the beach at sunset" className="hero-img h-full w-full object-cover" width={1600} height={1104} />
+        <img src="/photos/chess.webp" alt="Child playing on a life-size chessboard under palms, the sea beyond" className="hero-img h-full w-full object-cover" width={1800} height={1199} />
       </div>
       <div className="hero-copy pointer-events-none absolute inset-x-0 top-[14vh] px-6 text-center md:top-[12vh]">
         <p className="hero-meta mb-5 text-xs uppercase tracking-[0.4em] text-ink-muted">Ideal Beach Resort · Mahabalipuram</p>
@@ -199,11 +181,12 @@ function Hero() {
           ))}
         </h1>
       </div>
-      <div className="hero-after pointer-events-none absolute inset-x-0 bottom-16 px-6 text-center opacity-0">
-        <p className="font-display text-4xl italic md:text-6xl">Arrive. Exhale. Stay a while.</p>
+      <div className="hero-after absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink to-transparent px-6 pb-12 pt-40 opacity-0 md:px-10">
+        <Link to={"/resort/beach-and-pool" as "/"} viewTransition className="font-display text-5xl underline-offset-8 hover:underline md:text-8xl">Your move.</Link>
+        <p className="mt-3 max-w-md text-lg">The chessboard is life size, and the sea is just behind your king.</p>
       </div>
       <div className="absolute inset-x-0 bottom-8 flex items-end justify-between px-6 text-xs uppercase tracking-[0.3em] md:px-10">
-        <span className="hero-meta text-ink-muted">12.65° N, 80.20° E</span>
+        <Link to="/stay" className="hero-meta text-ink-muted hover:text-ink-foreground">Rooms</Link>
         <button type="button" onClick={() => scrollToTarget("#stay")} className="hero-meta flex flex-col items-center gap-3 text-ink-muted hover:text-ink-foreground">
           Scroll <span className="h-10 w-px animate-pulse bg-current" />
         </button>

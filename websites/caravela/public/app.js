@@ -5,8 +5,21 @@
   const walk = $('.walk'), stage = $('#stage'), world = $('#world'), foot = $('.foot'), mark = $('#mark');
   const places = $$('.place'), links = $$('.ruler a'), rail = $('.rail');
   let dist = 0, x = 0, raf = 0, tops = [];
-  const PACE = .85; // scroll pixels per pixel travelled
+  const PACE = .74; // scroll pixels per pixel travelled
 
+  /* photographs: shutters open, pictures drift, and four windows grow to fill the screen */
+  const wins = $$('.win'), vistas = $$('.vista'), ease = t => t * t * (3 - 2 * t), lim = v => Math.max(0, Math.min(1, v));
+  const peek = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('opened'); peek.unobserve(e.target) } }), { threshold: .3 });
+  wins.forEach(w => peek.observe(w));
+  function look() {
+    if (calm.matches) return; const w = innerWidth, h = innerHeight, side = wide.matches;
+    const jobs = [];
+    wins.forEach(n => { const r = n.getBoundingClientRect(); if (r.right > 0 && r.left < w && r.bottom > 0 && r.top < h) jobs.push([n, '--d', (.5 - (side ? (r.left + r.width / 2) / w : (r.top + r.height / 2) / h)).toFixed(3)]) });
+    vistas.forEach(n => { const r = n.getBoundingClientRect(); if (r.right < -9 || r.left > w + 9 || r.bottom < -9 || r.top > h + 9) return;
+      const t = side ? (w - r.left) / w : (h - r.top) / h, q = side ? lim((t - .72) / .6) : lim((t - .4) / .56);
+      jobs.push([n, '--q', q.toFixed(3)], [n, '--e', (ease(q) ** 1.6).toFixed(4)], [n, '--v', q > .995 ? 'hidden' : 'visible']) });
+    jobs.forEach(([n, k, v]) => n.style.setProperty(k, v));
+  }
   function measure() {
     if (wide.matches) {
       dist = Math.max(0, world.scrollWidth - innerWidth);
@@ -24,7 +37,7 @@
   function tick(jump) {
     raf = 0; let f, cur = 0;
     if (wide.matches) {
-      const g = goal(); x = (jump === true || calm.matches) ? g : x + (g - x) * .17;
+      const g = goal(); x = (jump === true || calm.matches) ? g : x + (g - x) * .115;
       if (Math.abs(g - x) < .4) x = g; else raf = requestAnimationFrame(tick);
       world.style.transform = `translate3d(${-x.toFixed(2)}px,0,0)`;
       f = dist ? x / dist : 0;
@@ -40,7 +53,7 @@
       const q = Math.max(0, Math.min(1, (y + innerHeight * .4 - tops[cur]) / Math.max(1, next - tops[cur])));
       f = (a.left + a.width / 2 + (cur < n - 1 ? (b.left + b.width / 2 - a.left - a.width / 2) * q : 0)) / innerWidth;
     }
-    mark.style.left = (f * 100).toFixed(2) + '%';
+    look(); mark.style.left = (f * 100).toFixed(2) + '%';
     links.forEach((a, i) => i === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(tick) };
@@ -106,18 +119,22 @@
   lift.addEventListener('pointermove', e => { if (!hold) return; const v = (hold.y - e.clientY) / hold.s; set(v <= FREE ? v : FREE + 34 * (1 - Math.exp(-(v - FREE) / 70))) });
   for (const t of ['pointerup', 'pointercancel']) lift.addEventListener(t, () => { if (!hold) return; hold = null; lift.classList.remove('held'); if (up > 1) { btn.disabled = true; drop(up); } });
 
-  /* room windows */
-  const img = $('#roomimg'), cap = $('#roomcap'); const btns = [];
-  $$('#roomlist li').forEach(li => {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = li.textContent; li.textContent = ''; li.append(b); btns.push(b);
-    b.setAttribute('aria-pressed', li.dataset.i === 'familyvilla');
-    b.addEventListener('click', () => {
-      btns.forEach(o => o.setAttribute('aria-pressed', o === b));
-      const n = new Image(); n.src = `images/room-${li.dataset.i}.webp`; const show = () => { if (b.getAttribute('aria-pressed') !== 'true') return; img.src = n.src; img.alt = li.dataset.a };
-      n.decode ? n.decode().then(show, show) : n.onload = show;
-      cap.innerHTML = ''; const s = document.createElement('b'); s.textContent = b.textContent; cap.append(s, ' ' + li.dataset.t);
-    });
+  /* rooms: pointing changes the window, clicking walks through it */
+  const img = $('#roomimg'), cap = $('#roomcap'), door = $('#roomwin .open'), pane = $('#roomwin .pane'), items = $$('#roomlist li');
+  const pick = li => {
+    if (li.classList.contains('now')) return; items.forEach(o => { o.classList.toggle('now', o === li); o.firstChild.classList.toggle('on', o === li) });
+    const n = new Image(); n.src = `images/room-${li.dataset.i}.webp`;
+    const show = () => { if (!li.classList.contains('now')) return; img.src = n.src; img.alt = li.dataset.a; img.animate?.([{ opacity: .2 }, { opacity: 1 }], 420) };
+    n.decode ? n.decode().then(show, show) : n.onload = show;
+    door.href = li.firstChild.href; $('.plate', pane).textContent = li.textContent;
+    cap.innerHTML = ''; const s = document.createElement('b'); s.textContent = li.textContent; cap.append(s, ' ' + li.dataset.t);
+  };
+  items.forEach(li => {
+    li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(li) }); li.addEventListener('focusin', () => pick(li));
+    li.firstChild.addEventListener('click', () => { pick(li); const r = pane.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) pane.style.viewTransitionName = 'door' });
   });
+  addEventListener('pageshow', () => { pane.style.viewTransitionName = '' });
+  pick(items[8]);
 
   /* Lazy loading misjudges a sideways strip, so fetch the rest once the first view is in. */
   const fill = () => { if (wide.matches) document.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; }); };

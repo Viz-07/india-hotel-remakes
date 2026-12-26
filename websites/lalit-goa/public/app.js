@@ -28,25 +28,26 @@
   });
   const ball = document.createElement('div'); ball.className = 'ball'; pinsEl.append(ball);
 
-  let W, Ht, regions, anchors, max;
+  let T = 0, W, Ht, regions, anchors, max;
   function measure() {
     W = view.clientWidth; Ht = view.clientHeight;
     svg.removeAttribute('viewBox'); svg.setAttribute('width', W); svg.setAttribute('height', Ht);
     const sm = small.matches, vh = innerHeight, y = scrollY, head = $('.top').offsetHeight;
     // region = the part of the map that is not covered by type
     regions = sm ? [[0, 32, W, Ht - 2], [6, 34, W - 6, Ht - 8]]
-      : [[W * .375, 18, W - 8, Ht - 40 - $('.notice').offsetHeight], [64 + 24, 70, W - $('.cards').offsetWidth - 24, Ht - 40]];
+      : [[W * .375, 18, W - 8, Ht - 40], [64 + 24, 70, W - $('.cards').offsetWidth - 24, Ht - 40]];
     shots[2][1] = sm ? 400 : 500; // tall desktop frame: less empty sky
     const under = head + (sm ? $('.map').offsetHeight : 0), inFocus = sm ? under + (vh - under) * .45 : vh * .5, outFocus = sm ? under + (vh - under) * .55 : vh * .6;
     const box = e => { const r = e.getBoundingClientRect(); return [r.top + y, r.bottom + y]; };
-    anchors = [[0, 10]];
+    T = $('.stage').getBoundingClientRect().top + y - head;
+    anchors = [[0, T + 10]];
     cards.forEach(c => { const [t, b] = box(c), pad = parseFloat(getComputedStyle(c).paddingBottom); const s = t - inFocus; anchors.push([s, Math.max(s + 60, b - pad - outFocus)]); });
     const o = box($('#out'))[0] - inFocus; anchors.push([o, o + 1e6]);
     if (sm) { // hold the whole map until the visitor has scrolled the title away
       const start = $('.map').parentElement.getBoundingClientRect().top + y + $('.hero').offsetHeight - head;
-      anchors[0][1] = start * .3; anchors[1][0] = Math.max(anchors[1][0], start * .95); anchors[1][1] = Math.max(anchors[1][1], anchors[1][0] + 60);
+      anchors[0][1] = T + (start - T) * .3; anchors[1][0] = Math.max(anchors[1][0], T + (start - T) * .95); anchors[1][1] = Math.max(anchors[1][1], anchors[1][0] + 60);
     } else { // the map only slides left once the title has gone
-      anchors[0][1] = vh * .36; anchors[1][0] = vh * .8; anchors[1][1] = Math.max(anchors[1][1], vh * .8 + 60);
+      anchors[0][1] = T + vh * .36; anchors[1][0] = T + vh * .8; anchors[1][1] = Math.max(anchors[1][1], T + vh * .8 + 60);
     }
     dirty = true;
   }
@@ -96,11 +97,8 @@
   function tick(now) {
     const dt = Math.min(64, now - last || 16); last = now;
     [goalP, goalIn] = read(scrollY);
-    const fade = small.matches ? 1 : 1 - clamp((scrollY / innerHeight - .14) / .22);
+    const fade = small.matches ? 1 : 1 - clamp(((scrollY - T) / innerHeight - .14) / .22);
     if (fade !== shown) { shown = fade; hero.style.opacity = fade; hero.style.visibility = fade ? '' : 'hidden'; $('.cap').style.opacity = fade > 0 && fade < 1 ? 0 : 1; }
-    // at the very top the notice pushes the map down: keep hole 9 above the fold
-    const under = small.matches ? 0 : Math.max(0, $('.notice').offsetHeight - scrollY);
-    if (under !== peek) $('.holes').style.bottom = (peek = under) ? under + 'px' : '';
     const want = override === 'villa' ? 1 : 0;
     if (still.matches) { const n = Math.round(goalP); if (n !== p || overrideMix !== want || dirty) { p = n; inner = 0; overrideMix = want; dirty = false; draw(); } }
     else {
@@ -112,7 +110,9 @@
     requestAnimationFrame(tick);
   }
 
-  function go(n) { $('#stop-' + n).scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth' }); }
+  function jump(e) { const m = parseFloat(getComputedStyle(e).scrollMarginTop) || 0; window.lenis ? lenis.scrollTo(e, { offset: -m, duration: 1.6 }) : e.scrollIntoView(); }
+  function go(n) { jump($('#stop-' + n)); }
+  addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'), t = a && $(a.getAttribute('href')); if (t) { e.preventDefault(); jump(t); history.replaceState(null, '', a.hash); if (a.classList.contains('skip')) { t.tabIndex = -1; t.focus({ preventScroll: true }); } } });
 
   // Scorecard
   const seen = new Set(), ticks = ['M6 18C10 22 13 27 15 30C20 18 27 9 35 4', 'M5 16C9 21 12 25 14 29C18 19 26 11 36 6', 'M7 19C11 22 12 26 15 31C19 20 25 10 33 3'];
@@ -127,13 +127,28 @@
   // Suites by size
   const told = ['3 or 4 bedrooms and a private pool. 5,000 sq ft. The eight villas are marked on the map.', '2,428 sq ft, about four times the size of a Garden View suite.', '874 sq ft.', '605 sq ft. Choose Garden View, Pool View or Sea View.'];
   const squares = $$('.plan i'), picks = $$('.pick button');
-  const pick = k => { squares.forEach((q, n) => q.classList.toggle('on', n === k)); picks.forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k)); $('.told').textContent = told[k]; override = k === 0 ? 'villa' : null; dirty = true; };
+  const pick = k => { squares.forEach((q, n) => q.classList.toggle('on', n === k)); picks.forEach(b => b.setAttribute('aria-pressed', +b.dataset.k === k)); $('.told').textContent = told[k]; $('#told-go').href = ['suites/villas/', 'suites/legacy/', 'suites/luxury/', 'suites/'][k]; $('#told-go').textContent = ['See the villas', 'See the Legacy Suite', 'See the Luxury Suite', 'See the three suites this size'][k]; override = k === 0 ? 'villa' : null; dirty = true; };
   picks.forEach(b => b.addEventListener('click', () => pick(+b.dataset.k))); pick(3);
 
   // on narrow screens the pinned map covers the top half: keep keyboard focus below it
   $('.cards').addEventListener('focusin', e => {
     if (small.matches && e.target.matches(':focus-visible')) scrollBy(0, e.target.getBoundingClientRect().top - innerHeight * .72);
   });
+
+  // what the resort offers: seven panoramas, one open at a time
+  const offer = $('.offer'), strips = $$('.strip'); let held = -1, open = 0;
+  const show = k => { if (k !== open) { strips[open].classList.remove('on'); strips[open = k].classList.add('on'); } };
+  const turn = () => { if (small.matches || held >= 0) return; const r = offer.getBoundingClientRect(), q = clamp(-r.top / Math.max(1, r.height - innerHeight)); show(Math.min(6, Math.floor(q * 6.99))); };
+  addEventListener('scroll', () => { held = -1; turn(); }, { passive: true });
+  strips.forEach((s, k) => { s.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') show(held = k); }); s.addEventListener('focus', () => show(held = k)); });
+  turn();
+
+  // dates: writes the enquiry for the guest, nothing is stored
+  const form = $('#dates'), iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), day = n => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
+  const inD = form.elements.in, outD = form.elements.out; inD.min = day(0); inD.value = day(14); outD.value = day(17); outD.min = day(15);
+  inD.addEventListener('change', () => { if (!inD.value) return; const d = new Date(inD.value + 'T12:00'); d.setDate(d.getDate() + 1); outD.min = iso(d); if (outD.value < outD.min) outD.value = outD.min; });
+  form.addEventListener('submit', e => { e.preventDefault(); const f = v => new Date(v + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    location.href = 'mailto:goaresv@thelalit.com?subject=' + encodeURIComponent('Stay from ' + f(inD.value)) + '&body=' + encodeURIComponent(`Hello,\n\nPlease could you tell me what is available?\n\nArrive: ${f(inD.value)}\nLeave: ${f(outD.value)}\nGuests: ${form.elements.n.value}\n\nThank you`); });
 
   measure(); addEventListener('resize', measure); addEventListener('load', measure); document.fonts?.ready.then(measure);
   new ResizeObserver(measure).observe($('.cards'));

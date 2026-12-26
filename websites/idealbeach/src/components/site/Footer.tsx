@@ -25,7 +25,7 @@ export function Footer() {
           <div data-reveal="0.16">
             <p className="mb-4 text-xs uppercase tracking-[0.3em] text-ink-muted">Explore</p>
             {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="block leading-relaxed hover:text-accent">{n.label}</Link>
+              <Link key={n.to} to={n.to as "/"} className="block leading-relaxed hover:text-accent">{n.label}</Link>
             ))}
           </div>
           <div data-reveal="0.24">
@@ -35,9 +35,9 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-20 flex flex-col justify-between gap-4 text-xs uppercase tracking-[0.2em] text-ink-muted md:flex-row">
-          <span>© {new Date().getFullYear()} Ideal Beach Resort</span>
+          <span>Ideal Beach Resort</span>
           <span>Mahabalipuram · Bay of Bengal</span>
-          <span>Room photographs are the hotel’s. Pool, dining, temple and shore scenes are illustrative.</span>
+          <span className="normal-case tracking-normal">Independent design proposal. Not the official website.</span>
         </div>
       </div>
     </footer>

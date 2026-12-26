@@ -10,30 +10,19 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AccommodationRouteImport } from './routes/accommodation'
-import { Route as CelebrationsRouteImport } from './routes/celebrations'
-import { Route as DiningRouteImport } from './routes/dining'
 import { Route as DiscoverRouteImport } from './routes/discover'
-import { Route as WellnessRouteImport } from './routes/wellness'
+import { Route as AccommodationIndexRouteImport } from './routes/accommodation.index'
+import { Route as AccommodationSlugRouteImport } from './routes/accommodation.$slug'
+import { Route as CelebrationsIndexRouteImport } from './routes/celebrations.index'
+import { Route as CelebrationsSlugRouteImport } from './routes/celebrations.$slug'
+import { Route as DiningIndexRouteImport } from './routes/dining.index'
+import { Route as DiningSlugRouteImport } from './routes/dining.$slug'
+import { Route as WellnessIndexRouteImport } from './routes/wellness.index'
+import { Route as WellnessSlugRouteImport } from './routes/wellness.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AccommodationRoute = AccommodationRouteImport.update({
-  id: '/accommodation',
-  path: '/accommodation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CelebrationsRoute = CelebrationsRouteImport.update({
-  id: '/celebrations',
-  path: '/celebrations',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DiningRoute = DiningRouteImport.update({
-  id: '/dining',
-  path: '/dining',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiscoverRoute = DiscoverRouteImport.update({
@@ -41,71 +30,134 @@ const DiscoverRoute = DiscoverRouteImport.update({
   path: '/discover',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WellnessRoute = WellnessRouteImport.update({
-  id: '/wellness',
-  path: '/wellness',
+const AccommodationIndexRoute = AccommodationIndexRouteImport.update({
+  id: '/accommodation/',
+  path: '/accommodation/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccommodationSlugRoute = AccommodationSlugRouteImport.update({
+  id: '/accommodation/$slug',
+  path: '/accommodation/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CelebrationsIndexRoute = CelebrationsIndexRouteImport.update({
+  id: '/celebrations/',
+  path: '/celebrations/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CelebrationsSlugRoute = CelebrationsSlugRouteImport.update({
+  id: '/celebrations/$slug',
+  path: '/celebrations/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiningIndexRoute = DiningIndexRouteImport.update({
+  id: '/dining/',
+  path: '/dining/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiningSlugRoute = DiningSlugRouteImport.update({
+  id: '/dining/$slug',
+  path: '/dining/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WellnessIndexRoute = WellnessIndexRouteImport.update({
+  id: '/wellness/',
+  path: '/wellness/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WellnessSlugRoute = WellnessSlugRouteImport.update({
+  id: '/wellness/$slug',
+  path: '/wellness/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/accommodation': typeof AccommodationRoute
-  '/celebrations': typeof CelebrationsRoute
-  '/dining': typeof DiningRoute
   '/discover': typeof DiscoverRoute
-  '/wellness': typeof WellnessRoute
+  '/accommodation/$slug': typeof AccommodationSlugRoute
+  '/celebrations/$slug': typeof CelebrationsSlugRoute
+  '/dining/$slug': typeof DiningSlugRoute
+  '/wellness/$slug': typeof WellnessSlugRoute
+  '/accommodation/': typeof AccommodationIndexRoute
+  '/celebrations/': typeof CelebrationsIndexRoute
+  '/dining/': typeof DiningIndexRoute
+  '/wellness/': typeof WellnessIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/accommodation': typeof AccommodationRoute
-  '/celebrations': typeof CelebrationsRoute
-  '/dining': typeof DiningRoute
   '/discover': typeof DiscoverRoute
-  '/wellness': typeof WellnessRoute
+  '/accommodation/$slug': typeof AccommodationSlugRoute
+  '/celebrations/$slug': typeof CelebrationsSlugRoute
+  '/dining/$slug': typeof DiningSlugRoute
+  '/wellness/$slug': typeof WellnessSlugRoute
+  '/accommodation': typeof AccommodationIndexRoute
+  '/celebrations': typeof CelebrationsIndexRoute
+  '/dining': typeof DiningIndexRoute
+  '/wellness': typeof WellnessIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/accommodation': typeof AccommodationRoute
-  '/celebrations': typeof CelebrationsRoute
-  '/dining': typeof DiningRoute
   '/discover': typeof DiscoverRoute
-  '/wellness': typeof WellnessRoute
+  '/accommodation/$slug': typeof AccommodationSlugRoute
+  '/celebrations/$slug': typeof CelebrationsSlugRoute
+  '/dining/$slug': typeof DiningSlugRoute
+  '/wellness/$slug': typeof WellnessSlugRoute
+  '/accommodation/': typeof AccommodationIndexRoute
+  '/celebrations/': typeof CelebrationsIndexRoute
+  '/dining/': typeof DiningIndexRoute
+  '/wellness/': typeof WellnessIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/accommodation'
-    | '/celebrations'
-    | '/dining'
     | '/discover'
-    | '/wellness'
+    | '/accommodation/$slug'
+    | '/celebrations/$slug'
+    | '/dining/$slug'
+    | '/wellness/$slug'
+    | '/accommodation/'
+    | '/celebrations/'
+    | '/dining/'
+    | '/wellness/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/discover'
+    | '/accommodation/$slug'
+    | '/celebrations/$slug'
+    | '/dining/$slug'
+    | '/wellness/$slug'
     | '/accommodation'
     | '/celebrations'
     | '/dining'
-    | '/discover'
     | '/wellness'
   id:
     | '__root__'
     | '/'
-    | '/accommodation'
-    | '/celebrations'
-    | '/dining'
     | '/discover'
-    | '/wellness'
+    | '/accommodation/$slug'
+    | '/celebrations/$slug'
+    | '/dining/$slug'
+    | '/wellness/$slug'
+    | '/accommodation/'
+    | '/celebrations/'
+    | '/dining/'
+    | '/wellness/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AccommodationRoute: typeof AccommodationRoute
-  CelebrationsRoute: typeof CelebrationsRoute
-  DiningRoute: typeof DiningRoute
   DiscoverRoute: typeof DiscoverRoute
-  WellnessRoute: typeof WellnessRoute
+  AccommodationSlugRoute: typeof AccommodationSlugRoute
+  CelebrationsSlugRoute: typeof CelebrationsSlugRoute
+  DiningSlugRoute: typeof DiningSlugRoute
+  WellnessSlugRoute: typeof WellnessSlugRoute
+  AccommodationIndexRoute: typeof AccommodationIndexRoute
+  CelebrationsIndexRoute: typeof CelebrationsIndexRoute
+  DiningIndexRoute: typeof DiningIndexRoute
+  WellnessIndexRoute: typeof WellnessIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,27 +169,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/accommodation': {
-      id: '/accommodation'
-      path: '/accommodation'
-      fullPath: '/accommodation'
-      preLoaderRoute: typeof AccommodationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/celebrations': {
-      id: '/celebrations'
-      path: '/celebrations'
-      fullPath: '/celebrations'
-      preLoaderRoute: typeof CelebrationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dining': {
-      id: '/dining'
-      path: '/dining'
-      fullPath: '/dining'
-      preLoaderRoute: typeof DiningRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/discover': {
       id: '/discover'
       path: '/discover'
@@ -145,11 +176,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DiscoverRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/wellness': {
-      id: '/wellness'
+    '/accommodation/': {
+      id: '/accommodation/'
+      path: '/accommodation'
+      fullPath: '/accommodation/'
+      preLoaderRoute: typeof AccommodationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accommodation/$slug': {
+      id: '/accommodation/$slug'
+      path: '/accommodation/$slug'
+      fullPath: '/accommodation/$slug'
+      preLoaderRoute: typeof AccommodationSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/celebrations/': {
+      id: '/celebrations/'
+      path: '/celebrations'
+      fullPath: '/celebrations/'
+      preLoaderRoute: typeof CelebrationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/celebrations/$slug': {
+      id: '/celebrations/$slug'
+      path: '/celebrations/$slug'
+      fullPath: '/celebrations/$slug'
+      preLoaderRoute: typeof CelebrationsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dining/': {
+      id: '/dining/'
+      path: '/dining'
+      fullPath: '/dining/'
+      preLoaderRoute: typeof DiningIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dining/$slug': {
+      id: '/dining/$slug'
+      path: '/dining/$slug'
+      fullPath: '/dining/$slug'
+      preLoaderRoute: typeof DiningSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wellness/': {
+      id: '/wellness/'
       path: '/wellness'
-      fullPath: '/wellness'
-      preLoaderRoute: typeof WellnessRouteImport
+      fullPath: '/wellness/'
+      preLoaderRoute: typeof WellnessIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wellness/$slug': {
+      id: '/wellness/$slug'
+      path: '/wellness/$slug'
+      fullPath: '/wellness/$slug'
+      preLoaderRoute: typeof WellnessSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -157,11 +237,15 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AccommodationRoute: AccommodationRoute,
-  CelebrationsRoute: CelebrationsRoute,
-  DiningRoute: DiningRoute,
   DiscoverRoute: DiscoverRoute,
-  WellnessRoute: WellnessRoute,
+  AccommodationSlugRoute: AccommodationSlugRoute,
+  CelebrationsSlugRoute: CelebrationsSlugRoute,
+  DiningSlugRoute: DiningSlugRoute,
+  WellnessSlugRoute: WellnessSlugRoute,
+  AccommodationIndexRoute: AccommodationIndexRoute,
+  CelebrationsIndexRoute: CelebrationsIndexRoute,
+  DiningIndexRoute: DiningIndexRoute,
+  WellnessIndexRoute: WellnessIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

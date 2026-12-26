@@ -9,7 +9,7 @@ export function Header() {
 
   return (
     <>
-      <header className="site-header fixed inset-x-0 top-6 z-50">
+      <header data-open={open || undefined} className="site-header fixed inset-x-0 top-0 z-50">
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-6 md:px-10">
           <Link to="/" className="flex items-center gap-3" aria-label="Ideal Beach Resort home">
             <img src="/logo.svg" alt="Ideal Beach Resort" className="logo-img h-10 w-auto" width={120} height={40} />
@@ -18,7 +18,7 @@ export function Header() {
             {NAV.map((item) => (
               <Link
                 key={item.to}
-                to={item.to}
+                to={item.to as "/"}
                 className="group relative text-[13px] font-medium uppercase tracking-[0.18em]"
                 activeOptions={{ exact: true }}
                 activeProps={{ "aria-current": "page" }}
@@ -58,7 +58,7 @@ export function Header() {
           {NAV.map((item, i) => (
             <Link
               key={item.to}
-              to={item.to}
+              to={item.to as "/"}
               tabIndex={open ? 0 : -1}
               className="font-display text-5xl leading-tight transition-all duration-700"
               style={{ transitionDelay: open ? `${200 + i * 70}ms` : "0ms", opacity: open ? 1 : 0, transform: open ? "none" : "translateY(30px)" }}

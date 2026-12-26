@@ -18,7 +18,7 @@ if(+w<700){await s('Emulation.setUserAgentOverride',{userAgent:'Mozilla/5.0 (Lin
 if(process.env.RM)await s('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 await s('Page.navigate',{url});for(let i=0;i<60;i++){await z(250);if(await ev('document.readyState')==='complete')break}await z(+settle);
 if(process.env.JS){console.log(JSON.stringify(await ev(process.env.JS)));await z(700)}
-let i=0;for(const f of fr.split(',')){const y=await ev(`(()=>{const m=document.documentElement.scrollHeight-innerHeight;const y=${f.includes('.')||+f<=1?`m*${f}`:f};window.lenis?window.lenis.scrollTo(y,{immediate:true}):window.scrollTo(0,y);return y})()`);await z(i?900:300);const r=await s('Page.captureScreenshot',{format:'jpeg',quality:72});fs.writeFileSync(`${out}-${i++}.jpg`,Buffer.from(r.data,'base64'))}
+let i=0;for(const f of fr.split(',')){const y=await ev(`(()=>{const m=document.documentElement.scrollHeight-innerHeight;const y=${f.includes('.')||+f<=1?`m*${f}`:f};window.lenis?.scrollTo?window.lenis.scrollTo(y,{immediate:true}):window.scrollTo(0,y);return y})()`);await z(i?900:300);const r=await s('Page.captureScreenshot',{format:'jpeg',quality:72});fs.writeFileSync(`${out}-${i++}.jpg`,Buffer.from(r.data,'base64'))}
 const info=await ev(`({h:document.documentElement.scrollHeight,overflow:document.documentElement.scrollWidth-innerWidth,broken:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getAttribute('src')).map(i=>i.src).slice(0,10),title:document.title})`);
 console.log(out.split('/').pop(),JSON.stringify(info),[...new Set(logs)].slice(0,8).join(' | '));
 clearTimeout(kill);ws.close();c.kill();await z(400);try{fs.rmSync(prof,{recursive:true,force:true})}catch{}process.exit(0);

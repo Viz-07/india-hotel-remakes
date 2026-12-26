@@ -1,247 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landed. Now what? A design proposal for Bogmallo Beach Resort</title>
-<meta name="description" content="Pick your landing time at Dabolim and see what still fits the same day. Independent design proposal, not the official website of Bogmallo Beach Resort.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0b0b">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bogmallo Beach Resort, Goa</title>
+<meta name="description" content="Sea-facing rooms and timber chalets on Bogmallo beach, barely ten minutes from Dabolim airport. Five restaurants, an infinity pool and beach weddings.">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#13242c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/b612-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/b612-mono-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/marcellus-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="lenis.min.js"></script><script src="kit.js"></script>
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
-  <symbol id="arrow" viewBox="0 0 100 100"><path d="M52 4 98 50 52 96H28L62 60H2V40H62L28 4Z"/></symbol>
-</svg>
-
-<aside class="notice" aria-label="About this page">
-  <p><strong>Independent design proposal.</strong> Not the official website of Bogmallo Beach Resort. <a href="https://www.bogmallobeachresort.com/">Official site</a></p>
-</aside>
-
+<a class="skip" href="#rooms">Skip to rooms</a>
+<header class="top"><a class="name" href="./">Bogmallo<span> Beach Resort</span></a><nav id="nav"><a href="rooms/">Rooms</a><a href="dining/">Dining</a><a href="stay/pool/">Pool &amp; spa</a><a href="events/weddings/">Weddings</a><a href="events/meetings/">Meetings</a></nav><a class="book" href="https://www.bogmallobeachresort.com/"><span>Book</span></a><button class="burger" data-menu aria-expanded="false" aria-controls="nav"><span class="sr">Menu</span></button></header>
 <main>
-<section class="hero" aria-labelledby="h1">
-  <header class="mast">
-    <p class="name">Bogmallo Beach Resort</p>
-    <a class="maillink" href="https://www.bogmallobeachresort.com/"><span>Book<span class="xs"> on the hotel’s site</span></span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  </header>
-  <div class="ask">
-    <h1 id="h1">Landed.<br>Now what?</h1>
-    <div class="picker needs-js">
-      <label for="land">My flight lands at Dabolim at</label>
-      <div class="dial">
-        <button type="button" class="step" data-step="-15" aria-label="15 minutes earlier"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8h16v4H2z"/></svg></button>
-        <div class="clock" id="clock" aria-hidden="true"></div>
-        <button type="button" class="step" data-step="15" aria-label="15 minutes later"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8h6V2h4v6h6v4h-6v6H8v-6H2z"/></svg></button>
-        <button type="button" class="now" id="now">Just landed</button>
-      </div>
-      <div class="slide">
-        <input type="range" id="land" min="0" max="1425" step="15" value="870">
-        <div class="hours" aria-hidden="true"><span style="--n:0">00</span><span style="--n:6">06</span><span style="--n:12">12</span><span style="--n:18">18</span><span style="--n:23.75">24</span></div>
-      </div>
-    </div>
-  </div>
-  <p class="answer needs-js" id="answer" aria-live="polite"></p>
+<section class="hero" data-scrub="pin" data-ink="dark"><div class="hold">
+  <video data-src="film/aerial-dusk.mp4" poster="images/f-aerial-dusk.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <h1>Ten minutes from landing, the bay.</h1>
+  <p class="sub">A stepped hotel and a row of timber chalets on Bogmallo beach, open since 1978.</p>
+  <div class="steps"></div>
+</div></section>
+<section class="intro" data-ink="light">
+  <div class="words" data-in><p class="big">Most Goa holidays start with a long drive. This one starts with your feet in the sand, because the terminal at Dabolim is barely ten minutes away.</p>
+  <div class="trio"><div><b>175</b><span>rooms and chalets</span></div><div><b>5</b><span>places to eat</span></div><div><b>1978</b><span>first guests</span></div></div></div>
+  <a class="door" data-door data-in href="rooms/sea-view-deluxe-chalet/"><span class="frame" data-pic><video data-src="film/boardwalk.mp4" poster="images/f-boardwalk.webp" muted loop playsinline preload="none"></video></span><span class="tag"><b>The boardwalk</b><i>Outside the Deluxe Chalets</i></span></a>
 </section>
-
-<section class="boardwrap" id="board" aria-labelledby="boardh">
-  <div class="boardhead">
-    <h2 id="boardh">Your first day</h2>
-    <div class="switch needs-js" role="group" aria-label="What the board shows">
-      <button type="button" id="mDay" aria-pressed="true">From my landing</button>
-      <button type="button" id="mAll" aria-pressed="false">Everything here</button>
-    </div>
-    <button type="button" class="sound needs-js" id="sound" aria-pressed="false">Sound off</button>
-  </div>
-  <div class="cols needs-js" aria-hidden="true"><span>Time</span><span>Plan</span><span>Place</span><span>When</span></div>
-  <ol class="rows needs-js" id="rows"></ol>
-
-  <div class="items" id="items">
-    <article data-id="drive">
-      <img src="images/aerial-day.webp" width="900" height="600" loading="lazy" alt="The hotel from the air: a long white-banded block between a wooded hill and the beach, with the pool among palms">
-      <div><h3>To the hotel</h3>
-      <p>The hotel puts the trip between its door and the terminal at barely 10 minutes.</p>
-      <p>We added 45 minutes for the walk out and the bags. That part is our guess, so move your landing time if you travel light.</p></div>
-    </article>
-    <article data-id="yoga" class="tall">
-      <img src="images/yoga.webp" width="480" height="860" loading="lazy" alt="A person sitting on a rock at dawn, arms raised, facing a pink sea">
-      <div><h3>Beach yoga</h3>
-      <p>The hotel runs yoga on the sand of Bogmallo.</p>
-      <p>We put it at first light because the sand is coolest then. Ask the hotel which days it is on.</p></div>
-    </article>
-    <article data-id="coffee">
-      <img src="images/lounge-cafe.webp" width="1000" height="667" loading="lazy" alt="The Lounge Café counter: a pastry case on patterned floor tiles, with daylight from tall windows">
-      <div><h3>Coffee and cake</h3>
-      <p>Lounge Café keeps pastries, desserts and cakes behind glass, and pours coffee beside them.</p>
-      <p>It is a good place to sit while a room is made ready.</p></div>
-    </article>
-    <article data-id="water" class="tall">
-      <img src="images/water-sports.webp" width="480" height="860" loading="lazy" alt="Two people on a paddleboard on flat water in low sun">
-      <div><h3>Water sports</h3>
-      <p>Arranged from the hotel, off the beach in front of it.</p>
-      <p>This one needs daylight and a calm sea, so it is the first plan we move when the weather turns.</p></div>
-    </article>
-    <article data-id="scuba" class="tall">
-      <img src="images/scuba.webp" width="480" height="860" loading="lazy" alt="A diver swimming above a reef in blue water">
-      <div><h3>Scuba diving</h3>
-      <p>The hotel lists diving among its activities.</p>
-      <p>Put it early in the stay. Divers are told to leave a long gap before flying, and your flight home is only ten minutes up the road.</p></div>
-    </article>
-    <article data-id="pool">
-      <img src="images/pool.webp" width="900" height="600" loading="lazy" alt="The pool terrace at dusk, ringed with palms, with the beach directly behind it">
-      <div><h3>Infinity pool</h3>
-      <p>The pool looks over the Arabian Sea. The palms stand between the terrace and the sand.</p>
-      <p>Pack swimwear in your hand luggage and you will not have to wait for a suitcase.</p></div>
-    </article>
-    <article data-id="gazebo">
-      <img src="images/sea-chairs.webp" width="600" height="600" loading="lazy" alt="Two wicker chairs and a table under palms, facing the sea">
-      <div><h3>Poolside bite</h3>
-      <p>Gazebo is the poolside bar: cocktails, coolers and snacks.</p>
-      <p>We suggest it for lunch because nobody has to change out of wet clothes.</p></div>
-    </article>
-    <article data-id="spa">
-      <img src="images/spa.webp" width="1000" height="1000" loading="lazy" alt="Reception at Divinum Spa, with a carved figure and a corridor of treatment rooms">
-      <div><h3>Spa treatment</h3>
-      <p>Divinum Spa offers beauty treatments and relaxation therapies.</p>
-      <p>Mid-afternoon is when the sun is hardest on the sand, so we put it there. Reserve with the hotel.</p></div>
-    </article>
-    <article data-id="sunset">
-      <img src="images/bay-sunset.webp" width="900" height="600" loading="lazy" alt="Bogmallo bay at sunset: the hotel, the curve of sand, a headland and an island on the horizon">
-      <div><h3>Sunset walk</h3>
-      <p>The beach runs along the front of the hotel and the sun goes down over open sea.</p>
-      <p>The exact minute moves through the year. We use 18:30 as the end of daylight, so be on the sand by six.</p></div>
-    </article>
-    <article data-id="grove">
-      <img src="images/coconut-grove.webp" width="900" height="600" loading="lazy" alt="Coconut Grove: red-clothed tables on a blue and yellow chequered floor under an open tiled roof, with the sea beyond">
-      <div><h3>Goan buffet</h3>
-      <p>Coconut Grove is on the beachfront, under a tiled roof with no walls on the sea side.</p>
-      <p>The buffet is Goan, Continental and Indian.</p></div>
-    </article>
-    <article data-id="palmera">
-      <img src="images/la-palmera.webp" width="900" height="600" loading="lazy" alt="La Palmera: white-clothed tables, carved chairs and a coloured glass ceiling">
-      <div><h3>Fine dining</h3>
-      <p>La Palmera means palm grove. It is the hotel’s fine dining room, with European decor.</p>
-      <p>There is an à la carte menu and a buffet.</p></div>
-    </article>
-    <article data-id="band">
-      <img src="images/lara-laram.webp" width="900" height="600" loading="lazy" alt="Lara Laram Restobar: a pale, bright room with set tables and green chairs">
-      <div><h3>Live band</h3>
-      <p>Lara Laram Restobar has a live band in the evenings, with drinks and snacks.</p>
-      <p>Ask the hotel who is playing, and when.</p></div>
-    </article>
-    <article data-id="bed">
-      <img src="images/chalet-deck.webp" width="600" height="600" loading="lazy" alt="A timber chalet deck with wicker chairs, directly above the sea">
-      <div><h3>Lights out</h3>
-      <p>Eight kinds of room, from a 24 m² sea view chalet to a 48 m² room facing the hill.</p>
-      <p><a href="#rooms">Compare the rooms</a></p></div>
-    </article>
-    <article data-id="fun" class="words">
-      <p class="games" aria-hidden="true">Air hockey<br>Foosball<br>Table tennis<br>Arcade</p>
-      <div><h3>Fun Zone</h3>
-      <p>Arcade games, air hockey, foosball, table tennis, board games and a children’s play area.</p>
-      <p>There is a gym too, and scan-and-pay charging for electric cars.</p></div>
-    </article>
-  </div>
-
-  <p class="small">Times are our suggestions, worked out from daylight and mealtimes. They are not opening hours. Check those with the hotel.</p>
-
-  <nav class="signs" aria-label="On this page">
-    <a href="#ten"><svg aria-hidden="true"><use href="#arrow"/></svg>The short road</a>
-    <a href="#rooms"><svg aria-hidden="true"><use href="#arrow"/></svg>Rooms</a>
-    <a href="#later"><svg aria-hidden="true"><use href="#arrow"/></svg>Weddings</a>
-    <a href="#nye"><svg aria-hidden="true"><use href="#arrow"/></svg>New Year’s Eve</a>
-    <a href="#book"><svg aria-hidden="true"><use href="#arrow"/></svg>Book</a>
-  </nav>
+<section class="rooms" id="rooms" data-scrub="pin" data-ink="dark"><div class="hold">
+  <div class="mhead" style="display:none"><h2>Choose your view of the sea</h2><p>Balconies in the main building, or timber chalets a few steps above the waves.</p><a class="txt" href="rooms/">Compare all eight</a></div>
+  <div class="track" data-free><div class="head"><h2>Choose your view of the sea</h2><p>Balconies in the main building, or timber chalets a few steps above the waves.</p><a class="txt" href="rooms/">Compare all eight</a></div>
+  <a class="door " data-door data-in href="rooms/sea-view-premium-chalet/"><span class="frame" data-frame data-pic><img src="images/pchalet.webp" width="1200" height="675" alt="Chalet bedroom with timber ceiling and windows on two sides looking out to sea" loading=lazy data-drift=5></span><span class="tag"><b>Sea View Premium Chalet</b><i>Jacuzzi on the deck</i></span></a><a class="door " data-door data-in href="rooms/sea-view-deluxe/"><span class="frame" data-frame data-pic><img src="images/deluxe.webp" width="1000" height="667" alt="Bright room with a white bed, blue cushions and a wide window onto the sea" loading=lazy data-drift=5></span><span class="tag"><b>Sea View Deluxe</b><i>Balcony over the bay</i></span></a><a class="door " data-door data-in href="rooms/sea-view-deluxe-chalet/"><span class="frame" data-frame data-pic><img src="images/dchalet.webp" width="1000" height="667" alt="Timber chalet verandah with a boardwalk, lamps and palms leaning over the sea" loading=lazy data-drift=5></span><span class="tag"><b>Sea View Deluxe Chalet</b><i>Timber, on the waterline</i></span></a><a class="door " data-door data-in href="rooms/sea-view-corner-suite/"><span class="frame" data-frame data-pic><img src="images/corner.webp" width="1000" height="667" alt="Suite living room with a green sofa and a wide balcony window" loading=lazy data-drift=5></span><span class="tag"><b>Sea View Corner Suite</b><i>Living room, two outlooks</i></span></a><a class="door " data-door data-in href="rooms/sea-view-chalet/"><span class="frame" data-frame data-pic><img src="images/chalet.webp" width="1200" height="675" alt="Timber chalet bedroom with open windows to the sea" loading=lazy data-drift=5></span><span class="tag"><b>Sea View Chalet</b><i>Wake up to the horizon</i></span></a><a class="door " data-door data-in href="rooms/sea-view-premium-room/"><span class="frame" data-frame data-pic><img src="images/premium.webp" width="1000" height="667" alt="Garden seating on grass at the edge of a rocky beach" loading=lazy data-drift=5></span><span class="tag"><b>Sea View Premium Room</b><i>Its own patch of garden</i></span></a><a class="door " data-door data-in href="rooms/family/"><span class="frame" data-frame data-pic><img src="images/family.webp" width="1200" height="675" alt="Family room with a bed, dining table and a door towards the sea" loading=lazy data-drift=5></span><span class="tag"><b>Family Room</b><i>A bedroom apart, for four</i></span></a><a class="door " data-door data-in href="rooms/hill-side/"><span class="frame" data-frame data-pic><img src="images/hill.webp" width="1000" height="667" alt="Large room with a sofa, coffee table and a door to a terrace" loading=lazy data-drift=5></span><span class="tag"><b>Hill Side Room</b><i>The quiet side</i></span></a></div>
+</div></section>
+<section class="land" data-ink="light">
+  <div class="left"><h2>What is left of today?</h2>
+  <label for="t">My flight lands at</label><output id="o" for="t">14:30</output><input id="t" type="range" min="360" max="1410" step="15" value="870">
+  <p class="plan" id="plan" aria-live="polite">In the pool by 15:50, with the whole evening ahead.</p><small>A suggestion by daylight, not opening hours.</small></div>
+  <a class="view" id="view" data-door href="stay/pool/"><span data-pic style="position:absolute;inset:0;padding:0;background:none"><img src="images/lounge.webp" width="1200" height="800" alt="Cafe counter with pastries" loading=lazy data-k=0><img src="images/pool.webp" width="900" height="600" alt="Pool below the hotel" loading=lazy data-k=1 class=on><img src="images/sunrise.webp" width="1500" height="1001" alt="Loungers facing a golden sky" loading=lazy data-k=2><img src="images/grove-2.webp" width="900" height="600" alt="Restaurant lit at dusk" loading=lazy data-k=3><img src="images/chalet-2.webp" width="1000" height="667" alt="Two chairs facing the sea after sunset" loading=lazy data-k=4></span><span id="where">The pool</span></a>
 </section>
-
-<section class="ten" id="ten" aria-labelledby="tenh">
-  <div class="tenfig">
-    <div class="big" id="big" aria-hidden="true"><b>1</b><b>0</b></div>
-    <h2 id="tenh"><span class="sr">10 </span>minutes, barely, between the hotel and the terminal.</h2>
-  </div>
-  <figure>
-    <img src="images/building-dusk.webp" width="900" height="600" loading="lazy" alt="The hotel at dusk, its slanted concrete fins lit from inside, reflected in the pool">
-    <figcaption>
-      <p>The building has stood on Bogmallo beach since 1978. Trade Wings Hotels runs it.</p>
-      <p>It holds 175 rooms and five places to eat and drink.</p>
-    </figcaption>
-  </figure>
-</section>
-
-<section class="rooms" id="rooms" aria-labelledby="roomsh">
-  <div class="roomshead">
-    <h2 id="roomsh">Pick a seat by the sea</h2>
-    <p>All eight room types, largest first. The bars are drawn to scale, so the lengths compare.</p>
-  </div>
-  <div class="gates">
-    <ul class="gatelist" id="gates">
-      <li data-m="47.90" data-view="Hill" data-g="2" data-img="aerial-day" data-w="900" data-h="600" data-alt="The hotel from the air with the wooded hill behind it" data-cap="The hill behind the hotel" data-note="The largest room here, and the only type named for the green side."><h3>Hill Side Room</h3><p>47.90 m². Hill view. 2 guests.</p></li>
-      <li data-m="47.78" data-view="Sea" data-g="2" data-img="building-dusk" data-w="900" data-h="600" data-alt="The end of the hotel block at dusk with balconies wrapping the corner" data-cap="The hotel’s balconies at dusk" data-note="Near enough the same size as the hill room, but facing the water."><h3>Sea View Corner Suite</h3><p>47.78 m². Sea view. 2 guests.</p></li>
-      <li data-m="42.99" data-view="Ask" data-g="4" data-img="family-room" data-w="1000" data-h="562" data-alt="The Family Room: a large bed, dark wood furniture and a table by the window" data-cap="Family Room" data-note="The only type listed for four guests."><h3>Family Room</h3><p>42.99 m². 4 guests.</p></li>
-      <li data-m="42.40" data-view="Sea" data-g="2" data-img="room-sea-b" data-w="1000" data-h="667" data-alt="A room with two beds and a balcony facing the sea" data-cap="A sea-facing room at the hotel" data-note="Nine square metres more than the Deluxe."><h3>Sea View Premium Room</h3><p>42.40 m². Sea view. 2 guests.</p></li>
-      <li data-m="33.52" data-view="Sea" data-g="2" data-img="room-sea-a" data-w="1000" data-h="667" data-alt="A room with a white bed, blue cushions and a wide window to the bay" data-cap="A sea-facing room at the hotel" data-note="The first room on the hotel’s own list."><h3>Sea View Deluxe Room</h3><p>33.52 m². Sea view. 2 guests.</p></li>
-      <li data-m="31.16" data-view="Sea" data-g="2" data-img="premium-chalet" data-w="1000" data-h="562" data-alt="The Premium Chalet: windows on two sides open to the sea at dusk" data-cap="Sea View Premium Chalet" data-note="Has an outdoor jacuzzi. No other type lists one."><h3>Sea View Premium Chalet</h3><p>31.16 m². Sea view. 2 guests. Outdoor jacuzzi.</p></li>
-      <li data-m="28.04" data-view="Sea" data-g="2" data-img="chalet-timber" data-w="1000" data-h="667" data-alt="A timber-lined chalet room with a large white bed" data-cap="A timber chalet at the hotel" data-note="Timber chalet with a balcony to sit out on."><h3>Sea View Deluxe Chalet</h3><p>28.04 m². Sea view. 2 guests.</p></li>
-      <li data-m="24.25" data-view="Sea" data-g="2" data-img="sea-view-chalet" data-w="1000" data-h="562" data-alt="The Sea View Chalet: a timber room with the sea filling the window" data-cap="Sea View Chalet" data-note="The smallest room, and the sea takes up most of one wall."><h3>Sea View Chalet</h3><p>24.25 m². Sea view. 2 guests.</p></li>
-    </ul>
-    <div class="passcol needs-js" id="passcol">
-      <div class="pass" id="pass">
-        <figure class="passphoto"><img id="pImg" src="images/aerial-day.webp" width="900" height="600" loading="lazy" alt=""><figcaption id="pCap"></figcaption></figure>
-        <div class="passmain">
-          <p class="proom" id="pName"></p>
-          <dl>
-            <div><dt>View</dt><dd id="pView"></dd></div>
-            <div><dt>Guests</dt><dd id="pG"></dd></div>
-          </dl>
-          <p class="pnote" id="pNote"></p>
-        </div>
-        <div class="stub">
-          <svg id="pArea" viewBox="-2 -2 104 104" aria-hidden="true"></svg>
-          <p class="stubsize"><span id="pSize" aria-hidden="true"></span><span class="sr" id="pSizeSr"></span> m²</p>
-          <p class="scale">Area to scale against the other seven. Not a floor plan.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="later" id="later" aria-labelledby="laterh">
-  <img class="wide" src="images/wedding.webp" width="1600" height="900" loading="lazy" alt="A wedding arch covered in flowers on the shore after sunset, with rows of chairs and palms in silhouette">
-  <div class="placard">
-    <h2 id="laterh">Bring everyone.</h2>
-    <p>The guests fly in and are at the arch before the flowers wilt.</p>
-    <p>The hotel was named Best Beach Wedding Destination of the Year at the Incredible Goa Awards 2026. It also has five event halls.</p>
-    <p><a href="mailto:online@bogmallobeachresort.com?subject=Wedding%20enquiry">Email the hotel about a wedding</a></p>
-  </div>
-</section>
-
-<section class="nye" id="nye" aria-labelledby="nyeh">
-  <h2 id="nyeh" class="sr">New Year’s Eve Countdown Carnival, 31 December 2026</h2>
-  <div class="nyeflaps" id="nyeflaps" aria-hidden="true"><b>31 DEC</b> <b>COUNTDOWN</b> <b>CARNIVAL</b></div>
-  <p>New Year’s Eve 2026 at the hotel. <a href="https://www.bogmallobeachresort.com/">Details on the hotel’s site</a></p>
-</section>
-
-<section class="book" id="book" aria-labelledby="bookh">
-  <h2 id="bookh"><a href="https://www.bogmallobeachresort.com/"><span>Book with the&nbsp;hotel</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a></h2>
-  <div class="bookgrid">
-    <p class="check">Before you pay anyone, read the address bar. It should say <strong>bogmallobeachresort.com</strong>. The hotel warns guests about fraudulent websites, and this page takes no bookings and no details.</p>
-    <ul>
-      <li><a href="tel:+918326729100">+91 832 6729100</a></li>
-      <li><a href="mailto:online@bogmallobeachresort.com">online@bogmallo<wbr>beachresort.com</a></li>
-      <li>P.O. Bogmallo, 403 806 Goa, India</li>
-    </ul>
-  </div>
-</section>
+<section class="dine" data-ink="light"><div><h2>Where shall we eat?</h2><ul><li><a data-door data-n="0" href="dining/coconut-grove/"><img src="images/grove.webp" width="900" height="600" alt="Open-sided restaurant with red tablecloths, a timber roof and the sea beyond" loading=lazy><b>Coconut Grove</b><i>On the beachfront</i></a></li><li><a data-door data-n="1" href="dining/la-palmera/"><img src="images/palmera.webp" width="900" height="600" alt="Dining room with white tablecloths, carved chairs and a stained-glass ceiling" loading=lazy><b>La Palmera</b><i>Fine dining</i></a></li><li><a data-door data-n="2" href="dining/lara-laram/"><img src="images/lara.webp" width="900" height="600" alt="Modern restobar with rattan chairs and green banquettes" loading=lazy><b>Lara Laram Restobar</b><i>Live band in the evening</i></a></li><li><a data-door data-n="3" href="dining/lounge-cafe/"><img src="images/lounge.webp" width="1200" height="800" alt="Cafe counter with a pastry case on patterned floor tiles" loading=lazy><b>Lounge Cafe</b><i>Coffee and pastries</i></a></li><li><a data-door data-n="4" href="dining/gazebo/"><img src="images/gazebo.webp" width="900" height="600" alt="Red poolside bar under a thatched roof" loading=lazy><b>Gazebo</b><i>Poolside</i></a></li></ul></div>
+<div class="see" aria-hidden="true"><img src="images/grove.webp" width="900" height="600" alt="" loading=lazy class=on><img src="images/palmera.webp" width="900" height="600" alt="" loading=lazy><img src="images/lara.webp" width="900" height="600" alt="" loading=lazy><img src="images/lounge.webp" width="1200" height="800" alt="" loading=lazy><img src="images/gazebo.webp" width="900" height="600" alt="" loading=lazy></div></section>
+<section class="night" data-scrub="pin" data-ink="dark"><div class="hold"><div class="pool" id="np"><video data-src="film/pool-night.mp4" poster="images/f-pool-night.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+<div class="three"><a href="stay/pool/" data-door><b>The pool at blue hour</b>An infinity pool beside the beach</a><a href="stay/spa/"><b>Divinum Spa</b>Treatment rooms, sauna, gym</a><a href="stay/play/"><b>On the beach</b>Yoga, scuba, water sports</a></div></div></section>
+<section class="meet" data-ink="light"><div class="say" data-in><h2>Everyone lands together</h2><p>For a wedding or a conference, guests go from the runway to the hotel in about ten minutes. There is a beach for the ceremony, a lawn for dinner and five halls indoors.</p></div>
+<a class="door a" data-door data-in href="events/weddings/"><span class="frame" data-frame data-pic><img src="images/wedding.webp" width="1600" height="900" alt="Flower-covered wedding canopy between palms under a purple sunset" loading=lazy data-drift=6></span><span class="tag"><b>Weddings</b><i>On the sand, at sundown</i></span></a><a class="door b" data-door data-in href="events/meetings/"><span class="frame" data-frame data-pic><img src="images/hall-2.webp" width="900" height="600" alt="Large hall with a steel-beamed roof and theatre seating" loading=lazy data-drift=6></span><span class="tag"><b>Meetings</b><i>Five halls, ten minutes from the airport</i></span></a></section>
+<section class="last" data-ink="dark"><video data-src="film/sea.mp4" poster="images/f-sea.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div><h2>See you at the shore</h2><a class="go" href="https://www.bogmallobeachresort.com/"><span>Check dates with the hotel</span></a><a class="ring" href="tel:+918326729100">or call +91 832 6729100</a></div></section>
 </main>
-
-<footer>
-  <p><strong>Independent design proposal. Not the official website of Bogmallo Beach Resort.</strong></p>
-  <p>The hotel did not commission or approve it. Facts and photographs come from the hotel’s own website, <a href="https://www.bogmallobeachresort.com/">bogmallobeachresort.com</a>, and belong to the hotel.</p>
-</footer>
-<script src="app.js" defer></script>
+<footer class="foot" data-ink="dark"><div class="fgrid"><p class="fbig">P.O. Bogmallo,<br>403 806 Goa</p><p><a href="tel:+918326729100">+91 832 6729100</a><br><a href="mailto:online@bogmallobeachresort.com">online@bogmallobeachresort.com</a></p><p><a href="./rooms/">Rooms and chalets</a><br><a href="./dining/">Restaurants</a><br><a href="./stay/play/">On the beach</a></p></div><p class="legal">Independent design proposal. Not the official website.</p></footer>
+<script src="app.js"></script>
 </body>
 </html>

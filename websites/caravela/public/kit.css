@@ -1,0 +1,14 @@
+/* Shared mechanics only. Every look belongs to the site's own stylesheet. */
+@view-transition{navigation:auto}
+[data-hero]{view-transition-name:door}
+::view-transition-group(door){animation-duration:.85s;animation-timing-function:cubic-bezier(.65,0,.15,1);z-index:5}
+::view-transition-old(door),::view-transition-new(door){height:100%;width:100%;object-fit:cover;animation-duration:.5s}
+::view-transition-old(root){animation:.35s ease both vt-out}::view-transition-new(root){animation:.6s .2s ease both vt-in}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
+[data-frame]{overflow:hidden;position:relative}
+.js [data-drift]{will-change:transform}
+[data-drift]:not([data-axis]){height:124%!important;margin-top:-12%;width:100%;object-fit:cover}
+[data-drift][data-axis]{width:124%!important;max-width:none;margin-left:-12%;height:100%;object-fit:cover}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*,::before,::after{animation:none!important;transition:none!important}}

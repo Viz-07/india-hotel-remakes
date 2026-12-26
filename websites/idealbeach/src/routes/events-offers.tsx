@@ -3,17 +3,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { usePageMotion } from "@/lib/motion";
 import { PageHero } from "@/components/site/PageHero";
 import { SplitText } from "@/components/site/SplitText";
-import { Frame } from "@/components/site/Frame";
-import { BOOKING_URL, CONTACT } from "@/lib/site";
-import pool from "@/assets/pool.jpg";
-import dining from "@/assets/dining.jpg";
+import { BOOKING_URL } from "@/lib/site";
+import { Door } from "@/components/site/Door";
+import { EVENTS } from "@/lib/places";
 
 export const Route = createFileRoute("/events-offers")({
   head: () => ({
     meta: [
-      { title: "Events & Offers | Ideal Beach Resort" },
+      { title: "Events | Ideal Beach Resort" },
       { name: "description", content: "Weddings and conferences by the Bay of Bengal at Ideal Beach Resort, Mahabalipuram." },
-      { property: "og:title", content: "Events & Offers | Ideal Beach Resort" },
+      { property: "og:title", content: "Events | Ideal Beach Resort" },
       { property: "og:description", content: "Weddings and conferences by the Bay of Bengal." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -22,34 +21,17 @@ export const Route = createFileRoute("/events-offers")({
   component: EventsOffers,
 });
 
-const EVENTS = [
-  { tag: "Celebrations", title: "Weddings on the Bay View lawn", body: "32,000 sq ft facing the sea, for 2,500 to 3,000 guests. The Lakshmi Lawn takes 700.", img: "/site-assets/ideal-resort-slide-2.jpg" },
-  { tag: "Business", title: "Meetings & conferences", body: "Jade seats 16, Coral 60, Pearl 150. The Grand Pavilion holds a thousand.", img: pool },
-  { tag: "Evenings", title: "The Palm Beach deck", body: "3,000 sq ft, covered and open to the air, with a stage and a view of the Bay. Up to 220 guests.", img: dining },
-];
-
 function EventsOffers() {
   const page = useRef<HTMLDivElement>(null);
   usePageMotion(page);
   return (
     <div ref={page}>
-      <PageHero eyebrow="Gather by the sea" title="Events & Offers" intro="From a boardroom for sixteen to a lawn for three thousand." image="/site-assets/ideal-resort-slide-4.jpg" alt="A cultural performance at Ideal Beach Resort" />
+      <PageHero eyebrow="Gather by the sea" title="Events" intro="From a boardroom for sixteen to a lawn for three thousand." image="/photos/dance.webp" alt="A cultural performance at Ideal Beach Resort" />
       <section data-theme="light" className="bg-background px-6 py-32 md:px-10 md:py-44">
         <div className="mx-auto max-w-[1600px]">
           <SplitText text="Occasions, made coastal." className="mb-20 font-display text-6xl md:text-8xl" />
-          <div data-stagger className="grid gap-10 md:grid-cols-3">
-            {EVENTS.map((e) => (
-              <a key={e.title} href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(e.title)}`} className="group block">
-                <div className="lift bg-card">
-                  <Frame src={e.img} alt={e.title} className="aspect-[4/5]" amount={8} />
-                  <div className="p-6">
-                    <span className="text-xs uppercase tracking-[0.3em] text-accent">{e.tag}</span>
-                    <h3 className="mt-3 font-display text-3xl">{e.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{e.body}</p>
-                  </div>
-                </div>
-              </a>
-            ))}
+          <div className="grid items-end gap-x-8 gap-y-20 md:grid-cols-12">
+            {EVENTS.map((e, i) => <Door key={e.slug} to={e.to} img={e.img} alt={e.alt} name={e.name} line={e.line} width={e.wide} height={e.high} className={["md:col-span-8", "md:col-span-5", "md:col-span-6 md:col-start-7"][i] ?? ""} />)}
           </div>
         </div>
       </section>

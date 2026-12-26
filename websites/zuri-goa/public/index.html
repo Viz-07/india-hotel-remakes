@@ -1,258 +1,53 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>White till six. A design proposal for The Zuri White Sands, Goa</title>
-<meta name="description" content="One day at The Zuri White Sands, Goa Resort & Casino, from white sand at 6am to the casino floor after dark. Independent design proposal, not the official website.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#e9eef3">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Zuri White Sands, Goa Resort &amp; Casino</title>
+<meta name="description" content="A beach hotel on Varca Beach, South Goa: 154 rooms and four suites on 37 acres, one long pool, Maya Spa, beach weddings and a casino after dark.">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#faf8f4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css">
+<script src="lenis.min.js"></script><script src="kit.js"></script>
 </head>
 <body>
-<a class="skip" href="#written">Skip to the hotel's details in plain text</a>
-
-<div class="stage" aria-hidden="true">
-  <div class="sky"></div>
-  <svg class="stars"></svg>
-  <div class="glow"></div>
-  <div class="sun"></div>
-  <div class="num"><span data-num>6:00</span><i data-ap>am</i></div>
-  <div class="sea">
-    <div class="num refl"><span data-num>6:00</span></div>
-    <svg class="glint" viewBox="0 0 200 100" preserveAspectRatio="none"></svg>
-  </div>
-  <svg class="boat" viewBox="0 0 120 54"><path d="M4 33c16 5 78 6 111-6-5 12-11 19-20 22H22C13 46 7 40 4 33Z"/><path d="M52 34V4M52 7l34 23M52 7 20 32" fill="none"/><circle class="lamp" cx="52" cy="5" r="3.4"/><circle class="lamp" cx="86" cy="29" r="2.4"/></svg>
-  <svg class="shore" viewBox="0 0 1440 90" preserveAspectRatio="none">
-    <path class="wet" d="M0 20C170 44 330 6 560 22s330 30 540 8 250-8 340 2V90H0Z"/>
-    <path class="dry" d="M0 44C200 70 350 34 590 46s330 28 530 8 230-6 320 4V90H0Z"/>
-    <path class="foam" d="M0 18C170 42 330 4 560 20s330 30 540 8 250-8 340 2"/>
-  </svg>
-  <div class="sand"></div>
-  <svg class="shade" viewBox="0 0 420 230"></svg>
-  <svg class="bulbs"></svg>
-</div>
-
-<header class="top">
-  <a class="name" href="#six-am">The Zuri White Sands</a>
-  <nav aria-label="Times of day">
-    <a href="#rooms">Rooms</a><a href="#pool">Pool</a><a href="#spa">Spa</a><a href="#weddings">Weddings</a><a href="#dinner">Dinner</a><a href="#casino">Casino</a>
-  </nav>
-  <a class="book" href="https://www.thezurihotels.com/beach-resorts-in-goa">Book<span> on the hotel's site</span></a>
-  <p class="notice">Independent design proposal. Not the official website of The Zuri White Sands, Goa Resort &amp; Casino.</p>
-</header>
-
+<a class="skip" href="#rooms">Skip to rooms</a>
+<header class="top"><a class="name" href="./">The Zuri <span>White Sands</span></a><nav id="nav" aria-label="Main"><a href="rooms/">Rooms</a><a href="dining/">Dining</a><a href="resort/pool/">Pool</a><a href="resort/spa/">Spa</a><a href="events/weddings/">Weddings</a><a href="events/meetings/">Meetings</a><a href="casino/">Casino</a></nav><a class="book" href="https://www.thezurihotels.com/beach-resorts-in-goa">Book</a><button class="burger" data-menu aria-controls="nav" aria-expanded="false" aria-label="Menu"></button></header>
 <main>
-<div class="day">
-<div class="frame">
-
-<section class="moment" id="six-am" data-t="6" data-name="First light" style="--bg:#faf8f4;--fg:#1b1726">
-  <div class="say">
-    <p class="when">6:00 am</p>
-    <h1>White till six.</h1>
-    <p>By day this is a beach hotel: 37 acres, white sand, one long wandering pool. After dark it has a casino floor. Scroll, or turn the dial, to see both.</p>
-    <p class="now" hidden><button type="button" class="link" data-now></button></p>
-  </div>
-  <figure class="win" style="--w:520;--r:520/346">
-    <img src="images/beach.webp" width="520" height="346" alt="Two thatched umbrellas and loungers on pale sand, with the sea behind" fetchpriority="high">
-    <figcaption>Varca Beach, at the end of the lawns</figcaption>
-  </figure>
+<section class="hero" id="six-am" data-t="6" data-ink="light" data-scrub>
+  <div class="film" data-frame><video data-src="film/coast.mp4" poster="images/f-coast.webp" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+  <h1>White till six.</h1>
+  <p>A beach hotel on 37 acres of Varca, South Goa. Scroll through one day of it, from the first swim to the last hand of cards.</p>
 </section>
-
-<section class="moment" id="rooms" data-t="8" data-name="Waking up" style="--bg:#fcfaf5;--fg:#1b1726">
-  <div class="say">
-    <p class="when">8:00 am</p>
-    <h2>What do you want to wake up to?</h2>
-    <div class="pick" role="group" aria-label="What do you want to wake up to?">
-      <button type="button" aria-pressed="true" data-room="garden">A garden</button>
-      <button type="button" aria-pressed="false" data-room="pool">The pool</button>
-      <button type="button" aria-pressed="false" data-room="lawns">The lawns</button>
-      <span class="br"></span>
-      <button type="button" aria-pressed="false" data-room="living">A living room</button>
-      <button type="button" aria-pressed="false" data-room="bar">My own bar</button>
-    </div>
-    <div class="answers" aria-live="polite">
-      <p data-answer="garden"><b>Superior Room.</b> It faces the garden. On the ground floor the doors open straight onto it.</p>
-      <p data-answer="pool"><b>Premium Room.</b> It faces the pool. On the ground floor the doors open straight out to the water.</p>
-      <p data-answer="lawns"><b>Deluxe Room.</b> It looks across the main lawns.</p>
-      <p data-answer="living"><b>Executive Suite.</b> A separate living and dining area, and a view of the lawns.</p>
-      <p data-answer="bar"><b>Zuri Suite.</b> It has a private bar.</p>
-    </div>
-  </div>
-  <figure class="win" style="--w:560;--r:4/3">
-    <img data-roomimg src="images/room-garden.webp" width="800" height="600" loading="lazy" alt="Superior Room: a couple having breakfast in bed beside an arched window">
-    <figcaption data-roomcap>Superior Room</figcaption>
-  </figure>
+<section class="wake" id="rooms" data-t="8" data-ink="light">
+  <h2>This morning, wake up to</h2>
+  <ul><li><a data-door href="rooms/superior/" class=on><span class="mini"><img src="images/superior.webp" width="1170" height="466" alt="" loading=lazy></span><b>a garden</b><i>Superior Room</i></a></li><li><a data-door href="rooms/premium/"><span class="mini"><img src="images/premium.webp" width="1170" height="466" alt="" loading=lazy></span><b>the pool</b><i>Premium Room</i></a></li><li><a data-door href="rooms/deluxe/"><span class="mini"><img src="images/deluxe.webp" width="1170" height="466" alt="" loading=lazy></span><b>the lawns</b><i>Deluxe Room</i></a></li><li><a data-door href="rooms/executive-suite/"><span class="mini"><img src="images/executive.webp" width="1170" height="466" alt="" loading=lazy></span><b>a living room</b><i>Executive Suite</i></a></li><li><a data-door href="rooms/zuri-suite/"><span class="mini"><img src="images/zuri.webp" width="1200" height="799" alt="" loading=lazy></span><b>your own bar</b><i>Zuri Suite</i></a></li></ul>
+  <div class="orb" aria-hidden="true"><img src="images/superior.webp" width="1170" height="466" alt="" loading=lazy class=on><img src="images/premium.webp" width="1170" height="466" alt="" loading=lazy><img src="images/deluxe.webp" width="1170" height="466" alt="" loading=lazy><img src="images/executive.webp" width="1170" height="466" alt="" loading=lazy><img src="images/zuri.webp" width="1200" height="799" alt="" loading=lazy></div>
 </section>
-
-<section class="moment" id="pool" data-t="11" data-name="The pool bar" style="--bg:#ffffff;--fg:#1b1726">
-  <div class="say">
-    <p class="when">11:00 am</p>
-    <h2>The pool bar opens at eleven. The stools are in the water.</h2>
-    <p>Blue Lagoon does cocktails, pizza, pasta and the day's catch, in season. The pool around it meanders across the resort and is one of the largest in Goa.</p>
-  </div>
-  <figure class="win" style="--w:560;--r:4/3">
-    <img src="images/blue-lagoon.webp" width="800" height="600" loading="lazy" alt="Blue Lagoon swim-up bar, with stone stools standing in the pool">
-    <figcaption>Blue Lagoon, from the water</figcaption>
-  </figure>
+<section class="noon" id="pool" data-t="11" data-ink="light" data-scrub="pin"><div class="hold">
+  <div class="nt wt dk" aria-hidden="true"><b>By eleven it is all about the pool</b><span class="lk"><u>Swim the length of it</u> <u>Or sit in it, at the bar</u></span></div>
+  <a class="disc" data-door href="resort/pool/" aria-label="The pool"><span data-pic><video data-src="film/pool.mp4" poster="images/f-pool.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span><span class="nt wt" aria-hidden="true"><b>By eleven it is all about the pool</b><span class="lk"><u>Swim the length of it</u> <u>Or sit in it, at the bar</u></span></span></a>
+  <div class="nt"><h2>By eleven it is all about the pool</h2><p><a href="resort/pool/">Swim the length of it</a> <a href="dining/blue-lagoon/">Or sit in it, at the bar</a></p></div>
+</div></section>
+<section class="lunch" id="grounds" data-t="13" data-ink="light">
+  <a class="door l1" data-door data-in href="dining/blue-lagoon/"><span class="frame" data-frame data-pic><img src="images/lagoon.webp" width="800" height="600" alt="Swim-up bar with stone stools in the pool" loading=lazy data-drift=8></span><span class="tag"><b>Blue Lagoon</b><i>Stools in the water, from 11am</i></span></a>
+  <div class="say" data-in><h2>Lunch happens where the grass stops</h2><p>Past the pool there are lawns, past the lawns there is a line of palms, and past those is the sea.</p></div>
+  <a class="door l2" data-door data-in href="resort/beach/"><span class="frame" data-frame data-pic><img src="images/beach-2.webp" width="520" height="346" alt="Thatched umbrellas on pale sand" loading=lazy data-drift=8></span><span class="tag"><b>Varca Beach</b><i>At the end of the path</i></span></a>
+  <a class="door l3" data-door data-in href="dining/waterfall-cafe/"><span class="frame" data-frame data-pic><img src="images/waterfall.webp" width="1200" height="799" alt="Tall dining hall with chandeliers" loading=lazy data-drift=8></span><span class="tag"><b>Waterfall Cafe</b><i>All day, under chandeliers</i></span></a>
 </section>
-
-<section class="moment" id="grounds" data-t="13" data-name="The beach" style="--bg:#ffffff;--fg:#1b1726">
-  <div class="say">
-    <p class="when">1:00 pm</p>
-    <h2>Thirty-seven acres, and then sand.</h2>
-    <p>You go from the pool to Varca Beach without leaving the hotel. 154 rooms and 4 suites share the grounds, all with private balconies.</p>
-  </div>
-  <figure class="win tall" style="--w:400;--r:520/600">
-    <img src="images/grounds.webp" width="520" height="712" loading="lazy" alt="A table laid for lunch on the lawn, with umbrellas on the beach beyond it">
-    <figcaption>Lunch, where the grass stops</figcaption>
-  </figure>
+<section class="shade" id="spa" data-t="15" data-ink="light"><a class="door wide" data-door data-in href="resort/spa/"><span class="frame" data-pic><video data-src="film/spa.mp4" poster="images/f-spa.webp" muted loop playsinline preload="none" aria-hidden="true"></video></span></a><div class="say" data-in><h2>Three o&rsquo;clock is too hot. Go inside.</h2><p>Maya Spa has Ayurvedic and Western treatments, and its own steam, sauna and jacuzzi for men and women.</p><p><a class="txt" href="resort/spa/">Step into the spa</a></p></div></section>
+<section class="six" id="six-pm" data-t="18" data-ink="dark" data-scrub="pin"><div class="hold"><video data-src="film/sunset.mp4" poster="images/f-sunset.webp" muted loop playsinline preload="none" aria-hidden="true"></video><div class="vows"><h2>Six. The sand stops being white.</h2><p>If you are getting married on the beach, this is the hour.</p><p><a class="go" data-plain href="events/weddings/"><span>Weddings at sunset</span></a></p></div></div></section>
+<section class="eve" id="dinner" data-t="20" data-ink="dark">
+  <div class="say" data-in><h2>Then the lamps come on</h2></div>
+  <a class="door e1" data-door data-in href="dining/fins-rambooze/"><span class="frame" data-frame data-pic><img src="images/rambooze.webp" width="800" height="600" alt="Wooden boat lit with string lights between palms" loading=lazy data-drift=8></span><span class="tag"><b>Fins &amp; Rambooze</b><i>A seafood grill, and a bar with its own boat</i></span></a>
+  <a class="door e2" data-door data-in href="dining/sake/"><span class="frame" data-frame data-pic><img src="images/sake.webp" width="1200" height="799" alt="Dining room with glowing carved screens" loading=lazy data-drift=8></span><span class="tag"><b>Sake</b><i>Teppanyaki, cooked in front of you</i></span></a>
+  <a class="door e3" data-door data-in href="events/meetings/"><span class="frame" data-frame data-pic><img src="images/meeting.webp" width="800" height="600" alt="Tables on the beach before a stage" loading=lazy data-drift=8></span><span class="tag"><b>Meetings and parties</b><i>From 10 people to 1,000</i></span></a>
 </section>
-
-<section class="moment" id="spa" data-t="15" data-name="Maya Spa" style="--bg:#fffdf6;--fg:#1b1726">
-  <div class="say">
-    <p class="when">3:00 pm</p>
-    <h2>Three o'clock is too hot. Go inside.</h2>
-    <p>Maya Spa gives Ayurvedic and Western treatments. There is a sauna, steam and a jacuzzi too.</p>
-  </div>
-  <figure class="win" style="--w:306;--r:306/272">
-    <img src="images/spa.webp" width="306" height="272" loading="lazy" alt="A flower-filled bath at Maya Spa, ringed with candles">
-    <figcaption>Maya Spa</figcaption>
-  </figure>
-</section>
-
-<section class="moment" id="weddings" data-t="17" data-name="Weddings" style="--bg:#fdebcd;--fg:#1b1726">
-  <div class="say">
-    <p class="when">5:00 pm</p>
-    <h2>If you are getting married on the beach, do it now.</h2>
-    <p>The hotel plans beach weddings, from the theme to the cake. Its meeting spaces take up to 450 guests.</p>
-  </div>
-  <figure class="win" style="--w:307;--r:307/272">
-    <img src="images/wedding.webp" width="307" height="272" loading="lazy" alt="A flower-covered wedding canopy on a white platform, with the beach behind">
-    <figcaption>A canopy, set up and waiting</figcaption>
-  </figure>
-</section>
-
-<section class="moment" id="six-pm" data-t="18" data-name="Six o'clock" style="--bg:#f2b682;--fg:#1b1726">
-  <div class="say">
-    <p class="when">6:00 pm</p>
-    <h2 class="big">Six. The sand stops being white.</h2>
-    <p>For a few minutes it is the colour of the sky. Keep going and the lamps come on.</p>
-  </div>
-  <figure class="win" style="--w:520;--r:520/346">
-    <img src="images/fire.webp" width="520" height="346" loading="lazy" alt="Two people sitting inside a ring of candles on the sand, beside a bonfire">
-    <figcaption>A table on the sand, after sunset</figcaption>
-  </figure>
-</section>
-
-<section class="moment" id="rambooze" data-t="19" data-name="The beach bar" style="--bg:#3d2c56;--fg:#fff4e2">
-  <div class="say">
-    <p class="when">7:00 pm</p>
-    <h2>The beach bar has its own boat.</h2>
-    <p>Fins &amp; Rambooze grills Goan seafood on the beachfront, in season. Come for the sunset and stay for dinner.</p>
-  </div>
-  <figure class="win" style="--w:560;--r:4/3">
-    <img src="images/rambooze.webp" width="800" height="600" loading="lazy" alt="The Rambooze boat at night, with palms wrapped in white string lights">
-    <figcaption>The boat at Rambooze</figcaption>
-  </figure>
-</section>
-
-<section class="moment" id="dinner" data-t="21" data-name="Dinner" style="--bg:#1b172e;--fg:#fff4e2">
-  <div class="say">
-    <p class="when">9:00 pm</p>
-    <h2>Dinner is cooked in front of you.</h2>
-    <p>Sake is the Pan-Asian restaurant. It has live teppanyaki and looks out over the pool.</p>
-  </div>
-  <figure class="win" style="--w:560;--r:4/3">
-    <img src="images/sake.webp" width="800" height="600" loading="lazy" alt="Sake restaurant at night, with lit lattice screens between the tables">
-    <figcaption>Sake</figcaption>
-  </figure>
-</section>
-
-<section class="moment" id="casino" data-t="23" data-name="The casino" style="--bg:#12101c;--fg:#fff4e2">
-  <div class="say">
-    <p class="when">11:00 pm</p>
-    <h2>The other hotel is called Dunes.</h2>
-    <p>It is the resort's casino: poker, blackjack, roulette and slot machines.</p>
-    <p class="adult">Adults only. Please play responsibly.</p>
-  </div>
-  <figure class="win drawn" style="--w:520;--r:1/1">
-    <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="Drawing of a roulette wheel seen from above"></svg>
-    <figcaption>A drawing, not a photograph of the casino</figcaption>
-  </figure>
-</section>
-
-<section class="moment" id="two-am" data-t="26" data-name="The end of it" style="--bg:#0c0b13;--fg:#fff4e2">
-  <div class="say">
-    <p class="when">2:00 am</p>
-    <h2>Four hours until it is white again.</h2>
-    <p>The hotel's brochure lists Waterfall Cafe as open 24 hours, so there is still something to eat.</p>
-  </div>
-  <figure class="win wide" style="--w:640;--r:1266/546">
-    <img src="images/pool-dusk.webp" width="1266" height="546" loading="lazy" alt="The main pool after dark, with the lit facade of the hotel across the water">
-    <figcaption>The main pool, lamps on</figcaption>
-  </figure>
-</section>
-
-</div>
-</div>
-
-<section class="written" id="written">
-  <h2>The same day, written down</h2>
-  <p class="lede">The clock above is a suggested day. Only the opening times printed here come from the hotel.</p>
-  <div class="cols">
-    <div>
-      <h3>To eat and drink</h3>
-      <dl>
-        <dt>Waterfall Cafe</dt><dd>All-day dining, on the patio or in the air conditioning. The brochure says 24 hours.</dd>
-        <dt>Blue Lagoon</dt><dd>Swim-up pool bar. From 11am, seasonal.</dd>
-        <dt>Fins &amp; Rambooze</dt><dd>Goan seafood and a bar on the beachfront. Seasonal.</dd>
-        <dt>Sake</dt><dd>Pan-Asian, with live teppanyaki.</dd>
-        <dt>Tangerine</dt><dd>Lounge bar with a terrace.</dd>
-      </dl>
-    </div>
-    <div>
-      <h3>To sleep in</h3>
-      <dl>
-        <dt>Superior</dt><dd>Garden view. Ground floor opens to the garden.</dd>
-        <dt>Premium</dt><dd>Pool view. Ground floor opens to the pool.</dd>
-        <dt>Deluxe</dt><dd>View of the main lawns.</dd>
-        <dt>Executive Suite</dt><dd>Living and dining area.</dd>
-        <dt>Zuri Suite</dt><dd>Private bar.</dd>
-      </dl>
-    </div>
-    <div>
-      <h3>To arrange</h3>
-      <dl>
-        <dt>Weddings</dt><dd>On the beach, planned by the hotel.</dd>
-        <dt>Meetings</dt><dd>Up to 450 guests.</dd>
-        <dt>Anything else</dt><dd><a href="https://wa.me/919158998417">WhatsApp +91 91589 98417</a><br><a href="https://www.thezurihotels.com/contact-us">The hotel's contact page</a></dd>
-      </dl>
-    </div>
-  </div>
-</section>
+<section class="dunes" id="casino" data-t="23" data-ink="dark" data-scrub><a href="casino/" class="wh" aria-label="Dunes, the casino"><svg class="wheel" viewBox="0 0 400 400" aria-hidden="true"></svg></a><div class="say" data-in><h2>The other hotel is called Dunes</h2><p>Poker, blackjack, roulette and slot machines, under the same roof. Adults only. Please play responsibly.</p><p><a class="txt" href="casino/">See the casino</a></p></div></section>
+<section class="late" id="two-am" data-t="26" data-ink="dark" data-scrub><img src="images/dusk.webp" width="1266" height="546" alt="The main pool after dark with the lit hotel across the water" loading=lazy><div><h2>Four hours until it is white again</h2><p><a class="go" href="https://www.thezurihotels.com/beach-resorts-in-goa"><span>Check dates</span></a> <a class="txt" href="https://wa.me/919158998417">or ask on WhatsApp</a></p></div></section>
 </main>
-
-<footer class="morning">
-  <p class="again"><a href="#six-am">6:00 am. White again.</a></p>
-  <div>
-    <p>Independent design proposal. Not the official website of The Zuri White Sands, Goa Resort &amp; Casino. Text and photographs are drawn from the hotel's own site and brochure. The sky, sea and casino wheel are illustrations.</p>
-    <p><a href="https://www.thezurihotels.com/beach-resorts-in-goa">Official website of the hotel</a></p>
-  </div>
-</footer>
-
-<div class="dialbox">
-  <p class="hint">Turn the day</p>
-  <div class="dial" role="slider" tabindex="0" aria-label="Hour of the day" aria-valuemin="6" aria-valuemax="26" aria-valuenow="6" aria-valuetext="6:00 am, First light">
-    <svg viewBox="-120 -120 240 240" aria-hidden="true"></svg>
-  </div>
-</div>
-
-<script src="light.js"></script>
-<script src="app.js"></script>
+<footer class="base"><p class="huge"><a href="#six-am">White again at six.</a></p><div><p>Varca Beach, South Goa</p><p><a href="https://wa.me/919158998417">WhatsApp +91 91589 98417</a></p><p><a href="https://www.thezurihotels.com/beach-resorts-in-goa">Check dates</a></p></div><p class="legal">Independent design proposal. Not the official website.</p></footer>
+<div class="sunline" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="6" aria-valuemax="26" aria-valuenow="6" aria-valuetext="6:00 am"><i></i><span><b></b><em>6:00 am</em></span></div>
+<script src="light.js"></script><script src="app.js"></script>
 </body>
 </html>

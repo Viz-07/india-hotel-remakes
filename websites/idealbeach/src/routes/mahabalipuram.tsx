@@ -4,8 +4,6 @@ import { usePageMotion } from "@/lib/motion";
 import { PageHero } from "@/components/site/PageHero";
 import { SplitText } from "@/components/site/SplitText";
 import { Frame } from "@/components/site/Frame";
-import heritage from "@/assets/heritage.jpg";
-import shore from "@/assets/shore.jpg";
 
 export const Route = createFileRoute("/mahabalipuram")({
   head: () => ({
@@ -22,10 +20,10 @@ export const Route = createFileRoute("/mahabalipuram")({
 });
 
 const SIGHTS = [
-  { n: "I", name: "Shore Temple", body: "Built in the 8th century, its granite towers face the sunrise over the Bay of Bengal." },
-  { n: "II", name: "Arjuna's Penance", body: "One of the world's largest open-air rock reliefs — gods, elephants and ascetics carved in a single boulder." },
-  { n: "III", name: "Pancha Rathas", body: "Five monolithic chariot-temples, each hewn whole from a single rock." },
-  { n: "IV", name: "Krishna's Butterball", body: "A 250-tonne boulder balanced impossibly on a slope for thirteen centuries." },
+  { img: "lion", alt: "Women in yellow saris beside a stone lion at the Shore Temple", name: "Shore Temple", body: "Built in the 8th century, its granite towers face the sunrise over the Bay of Bengal." },
+  { img: "relief", alt: "Crowded carved relief with a life-size elephant", name: "Arjuna's Penance", body: "One of the world's largest open-air rock reliefs: gods, elephants and ascetics carved in a single boulder." },
+  { img: "rathas", alt: "Two carved stone chariot temples under a yellow evening sky", name: "Pancha Rathas", body: "Five temples in the shape of chariots, each cut whole from a single rock." },
+  { img: "boulder", alt: "Huge round boulder resting on a slope", name: "Krishna's Butterball", body: "A 250-tonne boulder balanced impossibly on a slope for thirteen centuries." },
 ];
 
 function Mahabalipuram() {
@@ -33,31 +31,29 @@ function Mahabalipuram() {
   usePageMotion(page);
   return (
     <div ref={page}>
-      <PageHero eyebrow="The town next door" title="Mahabalipuram" intro="A UNESCO World Heritage town of the Pallava kings, where stone carvers still work in the lanes behind the temples." image={heritage} alt="The Shore Temple at sunset" />
+      <PageHero eyebrow="The town next door" title="Mahabalipuram" intro="A UNESCO World Heritage town of the Pallava kings, where stone carvers still work in the lanes behind the temples." image="/photos/temple.webp" alt="Women in red saris on the grass before the Shore Temple" />
       <section data-theme="light" className="bg-background px-6 py-32 md:px-10 md:py-44">
         <div className="mx-auto max-w-[1600px]">
           <SplitText text="Four wonders, one morning." className="mb-20 max-w-4xl font-display text-5xl leading-[1.02] md:text-7xl" />
-          <div data-stagger className="grid gap-px bg-border md:grid-cols-2">
+          <div className="sights">
             {SIGHTS.map((s) => (
-              <div key={s.name} className="group bg-background">
-                <div className="lift bg-background p-10 md:p-14">
-                  <span className="font-display text-2xl italic text-accent">{s.n}</span>
-                  <h3 className="mt-6 font-display text-4xl md:text-5xl">{s.name}</h3>
-                  <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{s.body}</p>
-                </div>
-              </div>
+              <figure key={s.name} data-unveil className="group">
+                {s.img ? <div className="frame"><div data-parallax={8}><img src={`/photos/${s.img}.webp`} alt={s.alt} className="zoom" loading="lazy" /></div></div> : null}
+                <figcaption><h3 className="font-display">{s.name}</h3><p>{s.body}</p></figcaption>
+              </figure>
             ))}
           </div>
+          <p className="mt-24 max-w-3xl text-sm text-muted-foreground">Temple photographs: Vyacheslav Argenberg (CC BY 4.0), Vinayaraj, Timothy A. Go and Oleg Yunakov (CC BY-SA 4.0), and Dey.sandip (CC BY-SA 3.0), from Wikimedia Commons, cropped.</p>
         </div>
       </section>
       <section data-theme="dark" className="bg-ink px-6 py-32 text-ink-foreground md:px-10 md:py-44">
         <div className="mx-auto grid max-w-[1600px] items-center gap-16 md:grid-cols-2">
           <div>
-            <SplitText text="Mornings with the fishermen." className="font-display text-5xl leading-[1.02] md:text-7xl" />
-            <p data-reveal className="mt-10 max-w-lg text-lg leading-relaxed text-ink-muted">At first light the catamarans come in on the tide. Our team can arrange beach walks to the village, a visit to the stone-carvers, or a quiet cycle to the temples before the crowds.</p>
+            <SplitText text="Go at first light." className="font-display text-5xl leading-[1.02] md:text-7xl" />
+            <p data-reveal className="mt-10 max-w-lg text-lg leading-relaxed text-ink-muted">The hotel’s travel desk arranges cars and plans the route. Start before the heat and you can see all four, stop at a stone-carver’s yard, and be back for a swim when the pool opens at nine.</p>
             <Link to="/events-offers" data-reveal className="mt-12 inline-block rounded-full border border-current px-8 py-3 text-xs uppercase tracking-[0.25em] transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground">Plan your stay</Link>
           </div>
-          <Frame src={shore} alt="Fishing boats on the beach at sunset" className="aspect-[4/3]" amount={12} width={1600} height={1104} />
+          <Frame src="/photos/elephants.webp" alt="Carved elephants on the great relief" className="aspect-[4/3]" amount={12} width={1800} height={1013} />
         </div>
       </section>
     </div>

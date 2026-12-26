@@ -2,6 +2,7 @@ import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import type { AnyRouter } from "@tanstack/react-router";
 
 let lenis: Lenis | null = null;
 let registered = false;
@@ -40,9 +41,27 @@ export function useSmoothScroll() {
   }, []);
 }
 
-export function scrollToTop() {
-  if (lenis) lenis.scrollTo(0, { immediate: true });
-  else window.scrollTo(0, 0);
+/** Where each visited page was left, so Back returns to the photograph you opened. */
+const left = new Map<string, number>();
+let goingBack = false;
+let firstPage = true;
+
+export function rememberScroll(router: AnyRouter) {
+  history.scrollRestoration = "manual";
+  const onPop = () => { goingBack = true; };
+  window.addEventListener("popstate", onPop, true);
+  const off = router.subscribe("onBeforeNavigate", ({ fromLocation }) => { if (fromLocation) left.set(fromLocation.pathname, window.scrollY); });
+  return () => { window.removeEventListener("popstate", onPop, true); off(); };
+}
+
+function arrive() {
+  // On the first load someone may already be reading, so leave them where they are.
+  if (firstPage) { firstPage = false; return; }
+  const y = goingBack ? (left.get(location.pathname) ?? 0) : 0;
+  goingBack = false;
+  if (y) ScrollTrigger.refresh();
+  if (lenis) { lenis.resize(); lenis.scrollTo(y, { immediate: true, force: true }); }
+  window.scrollTo(0, y);
 }
 
 export function scrollToTarget(target: string) {
@@ -56,12 +75,11 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
     ensureGsap();
     const root = scope.current;
     if (!root) return;
-    scrollToTop();
     const reduced = prefersReducedMotion();
 
     const ctx = gsap.context(() => {
       // Header re-inking per section
-      root.querySelectorAll<HTMLElement>("[data-theme]").forEach((section) => {
+      [...root.querySelectorAll<HTMLElement>("[data-theme]"), ...document.querySelectorAll<HTMLElement>("footer[data-theme]")].forEach((section) => {
         ScrollTrigger.create({
           trigger: section,
           start: "top 44px",
@@ -112,6 +130,11 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
         });
       });
 
+      // Photographs uncover from the bottom edge
+      root.querySelectorAll<HTMLElement>("[data-unveil] .frame").forEach((el) => {
+        gsap.fromTo(el, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut", scrollTrigger: { trigger: el.parentElement, start: "top 86%" } });
+      });
+
       // Image parallax drift (outer layer only; hover zoom lives on inner .zoom)
       root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
         const amount = Number(el.dataset["parallax"]) || 12;
@@ -127,6 +150,7 @@ export function usePageMotion(scope: RefObject<HTMLElement | null>) {
       });
     }, root);
 
+    arrive();
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 400);
     return () => {
       window.clearTimeout(refresh);
