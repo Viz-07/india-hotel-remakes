@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Resort Rio | Find Your Sussegado in Goa" },
       { name: "description", content: "Riverside days, Goan evenings and room to be entirely here. Discover Resort Rio in Arpora, North Goa." },
       { name: "author", content: "Resort Rio" },
@@ -114,6 +115,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <p className="concept-strip">Independent design proposal. Not the official website.</p>
         {children}
         <Scripts />
       </body>

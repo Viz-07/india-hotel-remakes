@@ -7,9 +7,9 @@ import { BOOKING_URL } from "@/lib/site";
 import shore from "@/assets/shore.jpg";
 import heritage from "@/assets/heritage.jpg";
 import dining from "@/assets/dining.jpg";
-import cottage from "@/assets/room-cottage.jpg";
-import villa from "@/assets/room-villa.jpg";
-import pool from "@/assets/pool.jpg";
+import pallava from "@/assets/pallava-suite.jpg";
+import garden from "@/assets/garden-view-room.jpg";
+import seaVilla from "@/assets/sea-view-villa.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,21 +26,15 @@ export const Route = createFileRoute("/")({
 });
 
 const ROOMS = [
-  { n: "01", name: "Sea-view Cottages", note: "Teak, linen and a veranda that opens onto the Bay.", img: cottage },
-  { n: "02", name: "Garden Villas", note: "Red-tiled roofs and a private plunge pool under frangipani.", img: villa },
-  { n: "03", name: "Poolside Rooms", note: "Step from your door into the palm-lined pool.", img: pool },
-];
-
-const VOICES = [
-  { q: "We came for two nights and stayed five. The sound of the sea never left the room.", who: "Ananya & Rohit", from: "Bengaluru" },
-  { q: "Breakfast under the palms, the Shore Temple at sunset — the kind of quiet you plan a year for.", who: "Claire M.", from: "Lyon" },
-  { q: "The staff remembered our daughter's name by the second morning. That's Ideal.", who: "The Raghavan family", from: "Chennai" },
+  { n: "01", name: "Pallava Suite", note: "One of a kind, lined in Burmese teak. 500 sq ft, with a sea view.", img: pallava },
+  { n: "02", name: "Garden View Room", note: "370 sq ft along the gardens, with a sit-out portico or balcony.", img: garden },
+  { n: "03", name: "Sea View Villa", note: "650 sq ft on the Bay View lawn, with a living room and jacuzzi.", img: seaVilla },
 ];
 
 const OFFERS = [
-  { tag: "Weddings", title: "Vows on the sand", body: "Lawns, beach mandaps and a team that has hosted celebrations for decades." },
-  { tag: "Retreats", title: "Offsites by the sea", body: "Conference halls, team evenings on the shore, an hour from Chennai." },
-  { tag: "Seasonal", title: "Long-weekend escapes", body: "Stay longer, save more — seasonal rates for slow coastal weekends." },
+  { tag: "Weddings", title: "Vows on the sand", body: "A Bay View lawn of 32,000 sq ft, open to the sea, and an indoor pavilion for a thousand." },
+  { tag: "Retreats", title: "Offsites by the sea", body: "Rooms for sixteen to a thousand, and an open deck facing the Bay of Bengal." },
+  { tag: "Days out", title: "Life-size chess, palm shade", body: "Tennis, cricket, beach volleyball, and a chessboard you walk across." },
 ];
 
 function Home() {
@@ -54,7 +48,7 @@ function Home() {
         <div className="mx-auto grid max-w-[1600px] gap-16 md:grid-cols-12">
           <p data-reveal className="text-xs uppercase tracking-[0.3em] text-muted-foreground md:col-span-3">(01) — The resort</p>
           <div className="md:col-span-9">
-            <SplitText text="Forty acres of palm grove, one long stretch of sand, and the oldest temples on the coast for neighbours." className="font-display text-4xl leading-[1.05] md:text-7xl" />
+            <SplitText text="Twelve acres of palms, one long stretch of sand, and the oldest temples on the coast for neighbours." className="font-display text-4xl leading-[1.05] md:text-7xl" />
             <div className="mt-14 grid gap-10 md:grid-cols-2">
               <p data-reveal className="text-lg leading-relaxed text-muted-foreground">Ideal Beach Resort sits on the East Coast Road just north of Mahabalipuram — far enough to hear only the waves, close enough to walk the UNESCO monuments at dawn.</p>
               <p data-reveal="0.1" className="text-lg leading-relaxed text-muted-foreground">Rooms open onto gardens and sea. Days drift between the pool, the beach and long lunches of the morning's catch.</p>
@@ -77,7 +71,7 @@ function Home() {
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <SplitText text="Places to stay" className="font-display text-6xl md:text-8xl" />
-            <p data-reveal className="max-w-sm text-muted-foreground">Three ways to wake by the Bay of Bengal — each a few steps from the sand.</p>
+            <p data-reveal className="max-w-sm text-muted-foreground">Three of the five ways to stay beside the Bay of Bengal.</p>
           </div>
           <div data-stagger className="grid gap-10 md:grid-cols-3">
             {ROOMS.map((r, i) => (
@@ -103,7 +97,7 @@ function Home() {
           <Frame src={heritage} alt="The Shore Temple at sunset" className="aspect-[4/5] md:col-span-5" amount={14} width={1280} height={1600} />
           <div className="md:col-span-6 md:col-start-7">
             <p data-reveal className="mb-8 text-xs uppercase tracking-[0.3em] text-ink-muted">(02) — Heritage</p>
-            <SplitText text="Thirteen centuries of carved granite, five minutes down the road." className="font-display text-5xl leading-[1.02] md:text-7xl" />
+            <SplitText text="Thirteen centuries of carved granite, two and a half kilometres down the road." className="font-display text-5xl leading-[1.02] md:text-7xl" />
             <p data-reveal className="mt-10 max-w-lg text-lg leading-relaxed text-ink-muted">The Pallava kings carved temples from living rock here. Watch the Shore Temple turn gold at dusk, then walk back along the beach to dinner.</p>
             <Link to="/mahabalipuram" data-reveal className="group mt-12 inline-flex items-center gap-4 text-sm uppercase tracking-[0.25em]">
               <span className="h-px w-12 bg-current transition-all duration-700 group-hover:w-20" /> Discover Mahabalipuram
@@ -117,7 +111,7 @@ function Home() {
           <div className="md:col-span-5">
             <p data-reveal className="mb-8 text-xs uppercase tracking-[0.3em] text-muted-foreground">(03) — Dining</p>
             <SplitText text="The catch, the coast, the candlelight." className="font-display text-5xl leading-[1.02] md:text-7xl" />
-            <p data-reveal className="mt-10 max-w-md text-lg leading-relaxed text-muted-foreground">Tiger prawns off the grill, Chettinad spice, cold drinks at the bar as the tide comes in. Tables are set on the sand when the evening is kind.</p>
+            <p data-reveal className="mt-10 max-w-md text-lg leading-relaxed text-muted-foreground">A long multi-cuisine menu that leans towards Sri Lanka and India, the two homes of the family that built the place.</p>
           </div>
           <div className="relative md:col-span-7">
             <Frame src={dining} alt="Candle-lit seafood dinner on the beach" className="aspect-[4/3]" amount={10} width={1600} height={1200} />
@@ -129,7 +123,7 @@ function Home() {
       <section data-theme="light" className="bg-background px-6 py-32 md:px-10 md:py-44">
         <div className="mx-auto max-w-[1600px]">
           <div className="mb-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <SplitText text="Events & offers" className="font-display text-6xl md:text-8xl" />
+            <SplitText text="Gather & play" className="font-display text-6xl md:text-8xl" />
             <Link to="/events-offers" data-reveal className="text-sm uppercase tracking-[0.25em] underline-offset-8 hover:underline">See everything →</Link>
           </div>
           <div data-stagger className="grid gap-px bg-border md:grid-cols-3">
@@ -143,20 +137,6 @@ function Home() {
                   </div>
                 </div>
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section data-theme="dark" className="bg-ocean px-6 py-32 text-ink-foreground md:px-10 md:py-44">
-        <div className="mx-auto max-w-[1600px]">
-          <p data-reveal className="mb-16 text-xs uppercase tracking-[0.3em] text-ink-muted">(04) — Guest voices</p>
-          <div data-stagger className="grid gap-16 md:grid-cols-3">
-            {VOICES.map((v) => (
-              <figure key={v.who} className="border-t border-ink-foreground/25 pt-10">
-                <blockquote className="font-display text-3xl leading-snug">“{v.q}”</blockquote>
-                <figcaption className="mt-8 text-sm uppercase tracking-[0.2em] text-ink-muted">{v.who} — {v.from}</figcaption>
-              </figure>
             ))}
           </div>
         </div>

@@ -4,8 +4,7 @@ import { usePageMotion } from "@/lib/motion";
 import { PageHero } from "@/components/site/PageHero";
 import { SplitText } from "@/components/site/SplitText";
 import { Frame } from "@/components/site/Frame";
-import villa from "@/assets/room-villa.jpg";
-import cottage from "@/assets/room-cottage.jpg";
+import pallava from "@/assets/pallava-suite.jpg";
 
 export const Route = createFileRoute("/about-us")({
   head: () => ({
@@ -22,9 +21,9 @@ export const Route = createFileRoute("/about-us")({
 });
 
 const VALUES = [
-  { k: "Shade", v: "Thousands of palms, planted and tended over the years." },
-  { k: "Sea", v: "Direct access to a long, quiet beach on the Bay." },
-  { k: "Service", v: "A team that greets returning guests by name." },
+  { k: "Shade", v: "Coconut palms over huts and hammocks, across twelve green acres." },
+  { k: "Sea", v: "A private beach on the Bay of Bengal, open from nine to six." },
+  { k: "Service", v: "Family run since 1978. The house motto: the extra mile for a smile." },
 ];
 
 function About() {
@@ -32,14 +31,14 @@ function About() {
   usePageMotion(page);
   return (
     <div ref={page}>
-      <PageHero eyebrow="Our story" title="Truly Ideal" intro="A family-run retreat that grew from a palm grove on the East Coast Road into a home by the sea for travellers from everywhere." image={villa} alt="A garden villa at Ideal Beach Resort" />
+      <PageHero eyebrow="Our story" title="Truly Ideal" intro="In 1978 a tea planter from Sri Lanka, P.M. Dharmalingam, chose this shore. His family still runs it." image="/site-assets/ideal-resort-slide-1.jpg" alt="The life-size chessboard under the palms at Ideal Beach Resort" />
       <section data-theme="light" className="bg-background px-6 py-32 md:px-10 md:py-44">
         <div className="mx-auto grid max-w-[1600px] items-center gap-16 md:grid-cols-12">
           <div className="md:col-span-6">
-            <SplitText text="Built slowly, around the trees." className="font-display text-5xl leading-[1.02] md:text-7xl" />
-            <p data-reveal className="mt-10 max-w-lg text-lg leading-relaxed text-muted-foreground">Cottages were placed where the palms allowed, gardens grew between them, and the beach was left as the sea made it. The result feels less like a hotel and more like a village by the water.</p>
+            <SplitText text="It began with two rooms." className="font-display text-5xl leading-[1.02] md:text-7xl" />
+            <p data-reveal className="mt-10 max-w-lg text-lg leading-relaxed text-muted-foreground">The first two are still here, now called the Garden View Rooms. More followed as the years went by, and with their son, Bose Dharmalingam, the family opened a sister resort in Thanjavur.</p>
           </div>
-          <Frame src={cottage} alt="A sea-view cottage room" className="aspect-[4/5] md:col-span-5 md:col-start-8" amount={12} width={1200} height={1504} />
+          <Frame src={pallava} alt="The teak-lined Pallava Suite" className="aspect-[4/5] md:col-span-5 md:col-start-8" amount={12} width={1200} height={1504} />
         </div>
       </section>
       <section data-theme="dark" className="bg-ink px-6 py-32 text-ink-foreground md:px-10">

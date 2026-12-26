@@ -37,6 +37,7 @@ export function Footer() {
         <div className="mt-20 flex flex-col justify-between gap-4 text-xs uppercase tracking-[0.2em] text-ink-muted md:flex-row">
           <span>© {new Date().getFullYear()} Ideal Beach Resort</span>
           <span>Mahabalipuram · Bay of Bengal</span>
+          <span>Room photographs are the hotel’s. Pool, dining, temple and shore scenes are illustrative.</span>
         </div>
       </div>
     </footer>

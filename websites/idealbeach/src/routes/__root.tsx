@@ -85,6 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Ideal Beach Resort, Mahabalipuram" },
       { name: "description", content: "A beachfront resort on the Bay of Bengal, minutes from the shore temples of Mahabalipuram." },
       { name: "author", content: "Ideal Beach Resort" },
@@ -128,6 +129,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body className="grain" {...importedDocument?.body}>
+        <p className="concept-strip">Independent design proposal. Not the official website.</p>
         {children}
         <Scripts />
       </body>

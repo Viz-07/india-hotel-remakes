@@ -359,10 +359,9 @@ export function SiteHeader() {
 }
 
 const bookingPerks = [
-  "Best rate, guaranteed",
-  "Free cancellation",
-  "Complimentary breakfast",
-  "Priority river-view rooms",
+  "You book on the hotel's own site",
+  "Rates are confirmed there",
+  "Read its cancellation policy before you pay",
 ];
 
 export function ReservationBar() {

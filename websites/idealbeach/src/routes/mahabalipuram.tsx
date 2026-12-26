@@ -36,7 +36,7 @@ function Mahabalipuram() {
       <PageHero eyebrow="The town next door" title="Mahabalipuram" intro="A UNESCO World Heritage town of the Pallava kings, where stone carvers still work in the lanes behind the temples." image={heritage} alt="The Shore Temple at sunset" />
       <section data-theme="light" className="bg-background px-6 py-32 md:px-10 md:py-44">
         <div className="mx-auto max-w-[1600px]">
-          <SplitText text="Four wonders within a morning's walk." className="mb-20 max-w-4xl font-display text-5xl leading-[1.02] md:text-7xl" />
+          <SplitText text="Four wonders, one morning." className="mb-20 max-w-4xl font-display text-5xl leading-[1.02] md:text-7xl" />
           <div data-stagger className="grid gap-px bg-border md:grid-cols-2">
             {SIGHTS.map((s) => (
               <div key={s.name} className="group bg-background">

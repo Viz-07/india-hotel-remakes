@@ -9,7 +9,7 @@ export function Header() {
 
   return (
     <>
-      <header className="site-header fixed inset-x-0 top-0 z-50">
+      <header className="site-header fixed inset-x-0 top-6 z-50">
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-6 md:px-10">
           <Link to="/" className="flex items-center gap-3" aria-label="Ideal Beach Resort home">
             <img src="/logo.svg" alt="Ideal Beach Resort" className="logo-img h-10 w-auto" width={120} height={40} />

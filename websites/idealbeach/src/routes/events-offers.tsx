@@ -12,9 +12,9 @@ export const Route = createFileRoute("/events-offers")({
   head: () => ({
     meta: [
       { title: "Events & Offers | Ideal Beach Resort" },
-      { name: "description", content: "Beach weddings, corporate retreats and seasonal stay offers at Ideal Beach Resort, Mahabalipuram." },
+      { name: "description", content: "Weddings and conferences by the Bay of Bengal at Ideal Beach Resort, Mahabalipuram." },
       { property: "og:title", content: "Events & Offers | Ideal Beach Resort" },
-      { property: "og:description", content: "Beach weddings, corporate retreats and seasonal stay offers by the Bay of Bengal." },
+      { property: "og:description", content: "Weddings and conferences by the Bay of Bengal." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -23,9 +23,9 @@ export const Route = createFileRoute("/events-offers")({
 });
 
 const EVENTS = [
-  { tag: "Celebrations", title: "Beach weddings", body: "Mandaps on the sand, sangeet nights on the lawn, and rooms for every guest.", img: "/site-assets/ideal-resort-slide-2.jpg" },
-  { tag: "Business", title: "Retreats & offsites", body: "Conference spaces, team dinners on the shore and an easy drive from Chennai.", img: pool },
-  { tag: "Evenings", title: "Private dining", body: "Candle-lit tables on the beach, set menus from our kitchen.", img: dining },
+  { tag: "Celebrations", title: "Weddings on the Bay View lawn", body: "32,000 sq ft facing the sea, for 2,500 to 3,000 guests. The Lakshmi Lawn takes 700.", img: "/site-assets/ideal-resort-slide-2.jpg" },
+  { tag: "Business", title: "Meetings & conferences", body: "Jade seats 16, Coral 60, Pearl 150. The Grand Pavilion holds a thousand.", img: pool },
+  { tag: "Evenings", title: "The Palm Beach deck", body: "3,000 sq ft, covered and open to the air, with a stage and a view of the Bay. Up to 220 guests.", img: dining },
 ];
 
 function EventsOffers() {
@@ -33,7 +33,7 @@ function EventsOffers() {
   usePageMotion(page);
   return (
     <div ref={page}>
-      <PageHero eyebrow="Gather by the sea" title="Events & Offers" intro="From weddings for three hundred to a weekend for two, we plan it around the tide." image="/site-assets/ideal-resort-slide-4.jpg" alt="A cultural performance at Ideal Beach Resort" />
+      <PageHero eyebrow="Gather by the sea" title="Events & Offers" intro="From a boardroom for sixteen to a lawn for three thousand." image="/site-assets/ideal-resort-slide-4.jpg" alt="A cultural performance at Ideal Beach Resort" />
       <section data-theme="light" className="bg-background px-6 py-32 md:px-10 md:py-44">
         <div className="mx-auto max-w-[1600px]">
           <SplitText text="Occasions, made coastal." className="mb-20 font-display text-6xl md:text-8xl" />
@@ -56,9 +56,9 @@ function EventsOffers() {
       <section data-theme="dark" className="bg-ocean px-6 py-32 text-ink-foreground md:px-10">
         <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-12 md:flex-row md:items-end">
           <div>
-            <p data-reveal className="mb-6 text-xs uppercase tracking-[0.3em] text-ink-muted">Current offer</p>
-            <SplitText text="Stay three nights, the fourth is on the sea." className="max-w-3xl font-display text-5xl leading-[1.02] md:text-7xl" />
-            <p data-reveal className="mt-6 text-ink-muted">Ask our reservations team for current dates and terms.</p>
+            <p data-reveal className="mb-6 text-xs uppercase tracking-[0.3em] text-ink-muted">Staying over</p>
+            <SplitText text="The sea is included." className="max-w-3xl font-display text-5xl leading-[1.02] md:text-7xl" />
+            <p data-reveal className="mt-6 text-ink-muted">Rates and dates are on the hotel’s own booking site.</p>
           </div>
           <a data-reveal href={BOOKING_URL} target="_blank" rel="noreferrer" className="rounded-full bg-accent px-10 py-4 text-xs font-semibold uppercase tracking-[0.25em] text-accent-foreground transition-transform hover:scale-105">Check availability</a>
         </div>
